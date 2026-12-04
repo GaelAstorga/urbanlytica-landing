@@ -2725,12 +2725,12 @@ function filaPinta(){
   lugar.hidden = true; porId("filaRefBox").hidden = true; acc.innerHTML = ""; plan.innerHTML = "";
   if (FILA.estado === "confirma"){
     porId("filaResKicker").textContent = t2("Falta un paso", "One more step");
-    texto.textContent = t2("Te mandamos un correo a " + (d.correo || "tu correo") + ". Confirma desde el enlace para tomar tu lugar: sin confirmar no quedas en la fila. Si no llega en unos minutos, búscalo en spam o en promociones.",
-                           "We sent an email to " + (d.correo || "your inbox") + ". Confirm from the link to take your place: without confirmation you are not on the list. If it does not arrive within a few minutes, check spam or promotions.");
+    texto.textContent = t2("Te mandamos un correo a " + (d.correo || "tu correo") + ". Confirma desde el enlace para tomar tu lugar: sin confirmar no quedas en la fila. Si no lo ves en 2 minutos, revisa la carpeta de No deseado (spam) o Promociones y márcalo como seguro: así te llegan los siguientes avisos.",
+                           "We sent an email to " + (d.correo || "your inbox") + ". Confirm from the link to take your place: without confirmation you are not on the list. If you do not see it within 2 minutes, check your Junk (spam) or Promotions folder and mark it as safe so the next updates reach you.");
   } else if (FILA.estado === "ya"){
     porId("filaResKicker").textContent = t2("Ya estabas en la fila", "You were already on the list");
-    texto.textContent = t2("Ese correo ya tiene su lugar. Te reenviamos a ese correo el enlace para verlo.",
-                           "That email already has its place. We have re-sent the link to see it to that inbox.");
+    texto.textContent = t2("Ese correo ya tiene su lugar. Te reenviamos a ese correo el enlace para verlo. Si no lo ves en 2 minutos, revisa No deseado (spam) o Promociones y márcalo como seguro.",
+                           "That email already has its place. We have re-sent the link to see it to that inbox. If you do not see it within 2 minutes, check your Junk (spam) or Promotions folder and mark it as safe.");
   } else {
     porId("filaResKicker").textContent = t2("Estás en la fila", "You're on the list");
     lugar.hidden = false;
