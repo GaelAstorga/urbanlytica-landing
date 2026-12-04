@@ -640,6 +640,76 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
   dialog.doc-print .doc-body{overflow:visible!important;padding:0!important}
   .doc-sec h3{break-after:avoid}
 }
+
+/* ===========================================================================
+   FILA DE LANZAMIENTO Y PLANES DE SUSCRIPCIÓN — 3-dic-2026 (Etapa 1)
+   =========================================================================== */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+form[hidden]{display:none}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.launch-strip{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:24px;width:100%}
+.launch-line{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0}
+.launch-line b{color:var(--blue);font-weight:600}
+form.launch-quick{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;border:0;background:none;padding:0;width:100%;max-width:520px}
+.launch-quick input{flex:1 1 230px;min-width:0;background:var(--surface)}
+.launch-quick .btn{flex:0 0 auto}
+@media (max-width:640px){.launch-strip{align-items:flex-start}form.launch-quick{justify-content:flex-start}}
+
+.billing{display:inline-flex;border:1px solid var(--rule-2);border-radius:999px;padding:3px;gap:2px;background:var(--surface)}
+.bill{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:.6em 1.05em;border-radius:999px;border:0;background:transparent;color:var(--ink-2);cursor:pointer}
+.bill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.bill:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.plans.plans-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){
+  .plans.plans-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plans-4 .plan:nth-child(3){border-left:0}
+  .plans-4 .plan:nth-child(3):not(.best){padding-left:0}
+  .plans-4 .plan:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media (max-width:940px){.plans.plans-4{grid-template-columns:1fr}}
+.p-mensual{display:none}
+[data-billing="mensual"] .p-anual{display:none}
+[data-billing="mensual"] .p-mensual{display:block}
+.plan .founder{font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;color:var(--blue);margin-top:4px;line-height:1.5}
+.plan .amt.solo{font-size:1.45rem}
+.plans-4 .amt{font-size:1.8rem}
+.plans-4 .amt small{display:block;margin-top:6px;letter-spacing:0}
+
+.fila-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media (max-width:900px){.fila-grid{grid-template-columns:minmax(0,1fr)}}
+.fila-grid h3{font-size:1.05rem}
+.fila-grid h3 + p,.fila-grid p + p{margin-top:10px}
+.fila-grid p{font-size:.94rem;color:var(--ink-2);line-height:1.55}
+.olas{list-style:none;margin:16px 0 28px 5px;padding:0;border-left:2px solid var(--rule-2)}
+.olas li{position:relative;padding:0 0 18px 20px}
+.olas li:last-child{padding-bottom:0}
+.olas li::before{content:"";position:absolute;left:-7px;top:.3em;width:12px;height:12px;border-radius:50%;background:var(--paper-2);border:2px solid var(--blue);box-sizing:border-box}
+.olas li.hoy::before{background:var(--blue)}
+.olas b{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.olas span{display:block;font-size:.92rem;color:var(--ink-2);line-height:1.5;margin-top:3px}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-family:var(--mono);font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);padding:0;margin-bottom:8px}
+fieldset.q legend .req{color:var(--bad)}
+.chips-q{display:flex;flex-wrap:wrap;gap:6px}
+.chips-q label{position:relative;font-family:var(--body);font-size:.86rem;letter-spacing:0;text-transform:none;color:var(--ink-2);cursor:pointer}
+.chips-q input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0}
+.chips-q span{display:inline-block;border:1px solid var(--rule-2);border-radius:999px;padding:.45em .9em;background:var(--paper);line-height:1.3}
+.chips-q label:hover span{border-color:var(--blue)}
+.chips-q input:checked + span{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.chips-q input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.fila-res{border:1px solid var(--blue-line);border-radius:var(--r);background:linear-gradient(180deg,var(--blue-soft),transparent 70%),var(--surface);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.fila-res[hidden]{display:none}
+.fila-res:focus{outline:none}
+.fila-res .lugar{font-family:var(--display);font-size:clamp(2.4rem,5vw,3.4rem);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--blue);margin:0}
+.fila-res .lugar[hidden]{display:none}
+.fila-res > p{font-size:.98rem;color:var(--ink-2);line-height:1.55;margin:0}
+#filaPlan{border-top:1px solid var(--rule);padding-top:14px}
+#filaPlan:empty{display:none}
+#filaPlan h3{font-size:1.3rem;margin:6px 0 6px}
+#filaPlan p:last-child{font-size:.94rem;color:var(--ink-2);line-height:1.55}
+.fila-res .ref{display:flex;gap:8px;flex-wrap:wrap}
+.fila-res .ref input{flex:1 1 240px;min-width:0;font-family:var(--mono);font-size:.78rem}
+#filaRefBox[hidden]{display:none}
 </style>
 <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 <header id="topbar">
@@ -656,10 +726,11 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
 
     <nav class="navlinks" id="navlinks" aria-label="Navegación principal">
       <a href="#plataforma" data-i18n="nav.platform">Plataforma</a>
+      <a href="#planes" data-i18n="nav.plans">Planes</a>
       <a href="#precios" data-i18n="nav.pricing">Servicios</a>
       <a href="#empresa" data-i18n="nav.company">Empresa</a>
       <a href="#faq" data-i18n="nav.faq">Preguntas</a>
-      <a class="btn btn-primary btn-sm" href="#contacto" data-i18n="nav.cta">Diagnóstico gratuito</a>
+      <a class="btn btn-primary btn-sm" href="#fila" data-i18n="nav.cta">Únete a la fila</a>
     </nav>
 
     <div class="navtools">
@@ -679,6 +750,14 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
       <span class="sheet" data-i18n="hero.eyebrow">Para desarrolladores inmobiliarios</span>
       <h1 data-i18n-html="hero.h1">Factibilidad y rendimiento de suelo, <em>en una fracción del plazo tradicional</em>.</h1>
       <p class="lead" data-i18n="hero.lead">Desde el polígono de tu terreno, nuestro motor traza en minutos el fraccionamiento completo y te dice cuántos lotes vendibles da, cuánto vale y qué permite la norma de tu municipio, con el artículo citado. Y si tu equipo ya lo diseñó en AutoCAD, revisamos el plano antes de que lo ingreses al municipio y te decimos qué corregir.</p>
+      <div class="launch-strip">
+        <p class="launch-line" data-i18n-html="hero.launch"><b>Suscripción · marzo de 2027</b> · 25 lugares con precio fundador</p>
+        <form class="launch-quick" id="filaRapida" novalidate>
+          <label for="fr-correo" class="vh" data-i18n="hero.quick.label">Tu correo de trabajo</label>
+          <input id="fr-correo" type="email" required autocomplete="email" placeholder="tu@empresa.com" data-i18n-ph="hero.quick.ph">
+          <button class="btn btn-primary" type="submit" data-i18n="hero.quick.btn">Únete a la fila</button>
+        </form>
+      </div>
     </div>
 
     <figure class="shot">
@@ -827,7 +906,7 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
     <div class="sec-head">
       <span class="sheet" data-i18n="mod.eyebrow">La plataforma</span>
       <h2 data-i18n="mod.h2">Dos módulos, un motor: factibilidad antes de construir, revisión antes de ingresar.</h2>
-      <p class="lead" data-i18n-html="mod.lead">El <b>generador</b> parte del polígono y produce el master plan con su rendimiento: la factibilidad antes de construir. El <b>verificador</b> toma el CAD que tu equipo ya dibujó y lo revisa antes de ingresarlo a la ventanilla. Los dos leen la misma normativa municipal verificada. Los operamos nosotros y tú recibes el resultado, o los usa tu equipo en el programa piloto.</p>
+      <p class="lead" data-i18n-html="mod.lead">El <b>generador</b> parte del polígono y produce el master plan con su rendimiento: la factibilidad antes de construir. El <b>verificador</b> toma el CAD que tu equipo ya dibujó y lo revisa antes de ingresarlo a la ventanilla. Los dos leen la misma normativa municipal verificada. Hoy los operamos nosotros y tú recibes el resultado; desde marzo de 2027, tu equipo los usa por suscripción.</p>
     </div>
 
     <div class="modules">
@@ -1210,6 +1289,221 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
   </div>
 </section>
 
+<!-- ======================= PLANES DE SUSCRIPCIÓN (marzo de 2027) ======================= -->
+<!-- Precios aprobados por Gael el 29-nov-2026 (anual = 8 mensualidades; Suite solo anual; fundador −20 % el primer
+     año en anual, cupo de 25). Sin botón de compra hasta febrero (DL3). -->
+<section id="planes" data-billing="anual">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sheet" data-i18n="pla.eyebrow">Planes de suscripción · marzo de 2027</span>
+      <h2 data-i18n="pla.h2">Tu equipo opera el motor. Sin cobro por hectárea.</h2>
+      <p class="lead" data-i18n="pla.lead">Desde marzo de 2027, Master Planning IA también se contrata por suscripción: pagas por módulo y por editores, no por proyecto ni por tamaño. Proyectos, iteraciones y exportaciones ilimitados en todo plan de pago, y los visores no cuestan.</p>
+    </div>
+
+    <div class="billing" role="group" aria-label="Forma de pago" data-i18n-aria="pla.bill.aria">
+      <button type="button" class="bill" data-bill="anual" aria-pressed="true" data-i18n="pla.bill.a">Anual · 8 mensualidades</button>
+      <button type="button" class="bill" data-bill="mensual" aria-pressed="false" data-i18n="pla.bill.m">Mensual</button>
+    </div>
+
+    <div class="plans plans-4">
+      <div class="plan">
+        <span class="tag" data-i18n="pla.e.tag">Para conocerlo</span>
+        <h4 data-i18n="pla.e.h">Explorador</h4>
+        <p class="for" data-i18n="pla.e.for">Genera sobre tu predio y ve el resultado, sin exportar.</p>
+        <p class="amt" data-i18n="pla.e.amt">Gratis</p>
+        <p class="sub" data-i18n="pla.e.sub">1 proyecto activo · PDF con marca de agua</p>
+        <ul>
+          <li data-i18n="pla.e.1">El fraccionamiento trazado desde el polígono</li>
+          <li data-i18n="pla.e.2">Lotes vendibles y reparto del terreno a la vista</li>
+          <li data-i18n="pla.e.3">Sin exportar DXF, Excel ni láminas</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="tag" data-i18n="pla.v.tag">Revisar lo que ya trazaste</span>
+        <h4 data-i18n="pla.v.h">Verificar</h4>
+        <p class="for" data-i18n="pla.v.for">Revisa el CAD de tu equipo contra la norma de tu municipio antes de ingresarlo.</p>
+        <div class="p-anual">
+          <p class="amt">$76,800 <small data-i18n="pla.yr">MXN al año + IVA</small></p>
+          <p class="sub" data-i18n-html="pla.v.sub.a">Equivale a $6,400 al mes · <span data-usd="76800"></span> al año</p>
+          <p class="founder" data-i18n="pla.v.f">Fundador: $61,440 el primer año (−20 %)</p>
+        </div>
+        <div class="p-mensual">
+          <p class="amt">$9,600 <small data-i18n="pla.mo">MXN al mes + IVA</small></p>
+          <p class="sub" data-i18n-html="pla.v.sub.m"><span data-usd="9600"></span> al mes</p>
+          <p class="founder" data-i18n="pla.f.m">El precio fundador es solo en pago anual</p>
+        </div>
+        <ul>
+          <li data-i18n="pla.v.1">2 editores · 1 jurisdicción</li>
+          <li data-i18n="pla.v.2">Cada criterio verificable con documento, artículo y vigencia</li>
+          <li data-i18n="pla.v.3">Proyectos y exportaciones ilimitados</li>
+        </ul>
+      </div>
+      <div class="plan best">
+        <span class="tag" data-i18n="pla.d.tag">Trazar desde el polígono</span>
+        <h4 data-i18n="pla.d.h">Diseñar</h4>
+        <p class="for" data-i18n="pla.d.for">Traza el fraccionamiento con lotes vendibles, pro forma y la norma citada.</p>
+        <div class="p-anual">
+          <p class="amt">$144,000 <small data-i18n="pla.yr">MXN al año + IVA</small></p>
+          <p class="sub" data-i18n-html="pla.d.sub.a">Equivale a $12,000 al mes · <span data-usd="144000"></span> al año</p>
+          <p class="founder" data-i18n="pla.d.f">Fundador: $115,200 el primer año (−20 %)</p>
+        </div>
+        <div class="p-mensual">
+          <p class="amt">$18,000 <small data-i18n="pla.mo">MXN al mes + IVA</small></p>
+          <p class="sub" data-i18n-html="pla.d.sub.m"><span data-usd="18000"></span> al mes</p>
+          <p class="founder" data-i18n="pla.f.m">El precio fundador es solo en pago anual</p>
+        </div>
+        <ul>
+          <li data-i18n="pla.d.1">3 editores · 1 jurisdicción</li>
+          <li data-i18n="pla.d.2">Trazo y alternativas, editor, terreno, cuantificación y financiero</li>
+          <li data-i18n="pla.d.3">Proyectos, hectáreas y exportaciones ilimitados</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="tag" data-i18n="pla.s.tag">El ciclo completo · solo anual</span>
+        <h4 data-i18n="pla.s.h">Suite completa</h4>
+        <p class="for" data-i18n="pla.s.for">Revisar y diseñar, y llevar el proyecto hasta el expediente y la venta.</p>
+        <div class="p-anual">
+          <p class="amt">$288,000 <small data-i18n="pla.yr">MXN al año + IVA</small></p>
+          <p class="sub" data-i18n-html="pla.s.sub.a">Equivale a $24,000 al mes · <span data-usd="288000"></span> al año</p>
+          <p class="founder" data-i18n="pla.s.f">Fundador: $230,400 el primer año (−20 %)</p>
+        </div>
+        <div class="p-mensual">
+          <p class="amt solo" data-i18n="pla.s.solo">Solo anual</p>
+          <p class="sub" data-i18n-html="pla.s.sub.m">$288,000 MXN al año + IVA · <span data-usd="288000"></span></p>
+          <p class="founder" data-i18n="pla.s.f">Fundador: $230,400 el primer año (−20 %)</p>
+        </div>
+        <ul>
+          <li data-i18n="pla.s.1">6 editores · 3 jurisdicciones</li>
+          <li data-i18n="pla.s.2">Verificar y Diseñar, más trámite y expediente</li>
+          <li data-i18n="pla.s.3">Vista CAD con plantillas y ploteo; visor de ventas e inventario</li>
+          <li data-i18n="pla.s.4">Revisión de externos, portafolio, arranque guiado y revisión trimestral</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fxnote" data-i18n-html="pla.notes"><b>Corporativo</b>, para varias plazas con SSO y gerente de cuenta: desde $1,200,000 MXN al año (<span data-usd="1200000"></span>). <b>Complementos:</b> editor adicional, $2,000 al mes o $16,000 al año; jurisdicción adicional, $2,500 al mes o $20,000 al año, e integrar tu municipio sigue sin costo. Con suscripción, los servicios de abajo cuestan 15 % menos.</p>
+    <p class="fxnote" data-i18n-html="pla.when"><b>Disponible en marzo de 2027.</b> Todavía no se puede comprar: la reserva fundador (25 cuentas, −20 % el primer año en pago anual) abre en enero para quienes están en la fila.</p>
+    <p class="fxnote" id="fxnote-pla"></p>
+    <div class="hero-ctas"><a class="btn btn-primary" href="#fila" data-i18n="pla.cta">Toma tu lugar en la fila</a></div>
+  </div>
+</section>
+
+<!-- ======================= FILA DE LANZAMIENTO ======================= -->
+<!-- Manda al Worker de Cloudflare (fila.urbanlytica.com; en localhost, al Worker local :8787). -->
+<section id="fila" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sheet" data-i18n="fila.eyebrow">Fila de lanzamiento</span>
+      <h2 data-i18n="fila.h2">Toma tu lugar antes de marzo.</h2>
+      <p class="lead" data-i18n="fila.lead">Responde siete preguntas y te decimos qué plan te conviene y por qué, en pesos. El acceso se abre por olas y en orden de la fila. Inscribirte es gratis y no te obliga a comprar.</p>
+    </div>
+
+    <div class="fila-grid">
+      <div>
+        <h3 data-i18n="fila.olas.h">Cómo llega el acceso</h3>
+        <ol class="olas">
+          <li class="hoy"><b data-i18n="fila.o1.t">Hoy</b><span data-i18n="fila.o1.p">Te inscribes, confirmas tu correo y recibes tu lugar y tu plan sugerido.</span></li>
+          <li><b data-i18n="fila.o2.t">17 dic · 21 ene · 18 feb</b><span data-i18n="fila.o2.p">Demos en vivo con predios reales y, cada viernes, la bitácora de lo que avanzó.</span></li>
+          <li><b data-i18n="fila.o3.t">Enero de 2027</b><span data-i18n="fila.o3.p">Beta pagada con las primeras cuentas y reserva fundador: 25 lugares con −20 % el primer año, para quienes están en la fila.</span></li>
+          <li><b data-i18n="fila.o4.t">Marzo de 2027</b><span data-i18n="fila.o4.p">Abre la suscripción: primero las reservas fundador, después la fila en orden.</span></li>
+        </ol>
+        <h3 data-i18n="fila.orden.h">Cómo se ordena</h3>
+        <p data-i18n-html="fila.orden.p">Primero las reservas fundador; después las empresas del sector —desarrolladoras, despachos, DRO y constructoras— con un proyecto en puerta, y después el resto, por orden de llegada. <b>Si alguien que invitas califica, los dos suben 10 lugares.</b></p>
+        <p data-i18n-html="fila.diag.p"><b>Diagnóstico gratis de un DXF</b> para quienes están en la fila, por orden y con un cupo semanal. Márcalo en el formulario.</p>
+      </div>
+
+      <div>
+        <form id="filaForm" novalidate>
+          <div class="f2">
+            <div class="field"><label for="fila-correo" data-i18n-html="fila.f.email">Correo de trabajo <span class="req">*</span></label><input id="fila-correo" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="fila-nombre" data-i18n-html="fila.f.name">Nombre <span class="req">*</span></label><input id="fila-nombre" type="text" required autocomplete="name"></div>
+          </div>
+          <div class="f2">
+            <div class="field"><label for="fila-empresa" data-i18n="fila.f.company">Empresa</label><input id="fila-empresa" type="text" autocomplete="organization"></div>
+            <div class="field"><label for="fila-puesto" data-i18n="fila.f.role">Puesto</label><input id="fila-puesto" type="text" autocomplete="organization-title"></div>
+          </div>
+          <fieldset class="q"><legend data-i18n-html="fila.q1">1 · ¿A qué se dedica tu empresa? <span class="req">*</span></legend>
+            <div class="chips-q">
+              <label><input type="radio" name="rol" value="desarrolladora" required><span data-i18n="fila.q1.a">Desarrolladora</span></label>
+              <label><input type="radio" name="rol" value="despacho"><span data-i18n="fila.q1.b">Despacho de urbanismo o arquitectura</span></label>
+              <label><input type="radio" name="rol" value="dro"><span data-i18n="fila.q1.c">DRO o perito</span></label>
+              <label><input type="radio" name="rol" value="constructora"><span data-i18n="fila.q1.d">Constructora</span></label>
+              <label><input type="radio" name="rol" value="gobierno"><span data-i18n="fila.q1.e">Gobierno</span></label>
+              <label><input type="radio" name="rol" value="inversionista"><span data-i18n="fila.q1.f">Inversionista</span></label>
+              <label><input type="radio" name="rol" value="otro"><span data-i18n="fila.q1.g">Otro</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q"><legend data-i18n-html="fila.q2">2 · ¿Qué necesitas? <span class="req">*</span></legend>
+            <div class="chips-q">
+              <label><input type="radio" name="necesita" value="revisar" required><span data-i18n="fila.q2.a">Revisar planos que ya trazamos</span></label>
+              <label><input type="radio" name="necesita" value="disenar"><span data-i18n="fila.q2.b">Diseñar desde el polígono</span></label>
+              <label><input type="radio" name="necesita" value="ambos"><span data-i18n="fila.q2.c">Las dos cosas</span></label>
+              <label><input type="radio" name="necesita" value="ciclo"><span data-i18n="fila.q2.d">Todo, hasta el expediente y la venta</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q"><legend data-i18n-html="fila.q3">3 · ¿Cuántas hectáreas desarrollas al año? <span class="req">*</span></legend>
+            <div class="chips-q">
+              <label><input type="radio" name="hectareas" value="lt10" required><span data-i18n="fila.q3.a">Menos de 10</span></label>
+              <label><input type="radio" name="hectareas" value="10a50"><span data-i18n="fila.q3.b">10 a 50</span></label>
+              <label><input type="radio" name="hectareas" value="50a200"><span data-i18n="fila.q3.c">50 a 200</span></label>
+              <label><input type="radio" name="hectareas" value="mas200"><span data-i18n="fila.q3.d">Más de 200</span></label>
+              <label><input type="radio" name="hectareas" value="nose"><span data-i18n="fila.q3.e">No sé</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="fila-municipios" data-i18n="fila.q4">4 · ¿En qué municipios?</label><input id="fila-municipios" type="text" placeholder="Ej.: Hermosillo, Zapopan" data-i18n-ph="fila.q4.ph"></div>
+          <fieldset class="q"><legend data-i18n-html="fila.q5">5 · ¿Cuántas personas de tu equipo lo usarían? <span class="req">*</span></legend>
+            <div class="chips-q">
+              <label><input type="radio" name="editores" value="1a2" required><span data-i18n="fila.q5.a">1 o 2</span></label>
+              <label><input type="radio" name="editores" value="3"><span>3</span></label>
+              <label><input type="radio" name="editores" value="4a6"><span data-i18n="fila.q5.c">4 a 6</span></label>
+              <label><input type="radio" name="editores" value="mas6"><span data-i18n="fila.q5.d">Más de 6</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q"><legend data-i18n-html="fila.q6">6 · ¿Quién lo operaría? <span class="req">*</span></legend>
+            <div class="chips-q">
+              <label><input type="radio" name="opera" value="equipo" required><span data-i18n="fila.q6.a">Mi equipo</span></label>
+              <label><input type="radio" name="opera" value="ustedes"><span data-i18n="fila.q6.b">Prefiero que lo operen ustedes</span></label>
+              <label><input type="radio" name="opera" value="nose"><span data-i18n="fila.q6.c">Aún no sé</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q"><legend data-i18n-html="fila.q7">7 · ¿Cómo pagarías? <span class="req">*</span></legend>
+            <div class="chips-q">
+              <label><input type="radio" name="pago" value="anual" required><span data-i18n="fila.q7.a">Anual</span></label>
+              <label><input type="radio" name="pago" value="mensual"><span data-i18n="fila.q7.b">Mensual</span></label>
+              <label><input type="radio" name="pago" value="nose"><span data-i18n="fila.q6.c">Aún no sé</span></label>
+            </div>
+          </fieldset>
+          <div class="f2">
+            <div class="field"><label for="fila-como" data-i18n="fila.f.how">¿Cómo nos conociste?</label><input id="fila-como" type="text"></div>
+            <div class="field"><label for="fila-wa" data-i18n="fila.f.wa">WhatsApp (opcional)</label><input id="fila-wa" type="tel" autocomplete="tel"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="fila-acepta-wa"><span data-i18n="fila.f.wa.ok">Acepto que me escriban por WhatsApp sobre la fila y mi plan.</span></label>
+          <label class="check"><input type="checkbox" id="fila-diag"><span data-i18n="fila.f.diag">Quiero el diagnóstico gratis de un DXF (por orden de la fila, con cupo semanal).</span></label>
+          <label class="check"><input type="checkbox" id="fila-sin"><span data-i18n="con.f.optout">No deseo recibir novedades ni invitaciones de Urban Lytica.</span></label>
+          <div class="vh" aria-hidden="true"><label for="fila-sitio">Sitio web</label><input id="fila-sitio" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="form-aviso" data-i18n-html="fila.simple"><b>Aviso de privacidad simplificado.</b> Urban Lytica S.A.P.I. de C.V., con domicilio en <span data-fact="domicilio"></span>, es responsable de estos datos. Los usamos para tu lugar en la fila, tu plan sugerido, los avisos del lanzamiento y, si lo pides, el diagnóstico (finalidades necesarias) y, si no te opones, para enviarte novedades e invitaciones; por WhatsApp, solo si lo autorizas. Los guardan por nuestra cuenta Cloudflare y Brevo. Consulta el <a href="#aviso-de-privacidad" data-doc-open="privacidad">aviso de privacidad integral</a>.</p>
+          <div id="ts-fila"></div>
+          <button class="btn btn-primary" type="submit" id="filaBtn" data-i18n="fila.f.send">Tomar mi lugar</button>
+          <p class="form-msg" id="filaMsg" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="fila-res" id="filaRes" hidden tabindex="-1" aria-live="polite">
+          <p class="launch-line" id="filaResKicker"></p>
+          <p class="lugar" id="filaLugar" hidden></p>
+          <p id="filaResTexto"></p>
+          <div id="filaPlan"></div>
+          <div class="field" id="filaRefBox" hidden>
+            <label for="filaRefUrl" id="filaRefLbl"></label>
+            <div class="ref"><input id="filaRefUrl" type="text" readonly><button type="button" class="btn btn-ghost btn-sm" id="filaCopiar"></button><a class="btn btn-ghost btn-sm" id="filaWa" target="_blank" rel="noopener"></a></div>
+          </div>
+          <div class="hero-ctas" style="margin-top:4px" id="filaAcc"></div>
+          <p><button type="button" class="linkbtn" id="filaOtro"></button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= PRECIOS ======================= -->
 <section id="precios">
   <div class="wrap">
@@ -1299,17 +1593,17 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
       <div class="pilot-head">
         <h3 data-i18n="pri.audit.h">Diagnóstico preliminar</h3>
         <span class="price" data-i18n="pri.audit.price">sin costo</span>
-        <span class="meta" data-i18n="pri.audit.meta">Envías tu DXF · respuesta en dos días hábiles</span>
+        <span class="meta" data-i18n="pri.audit.meta">Para quien está en la fila · por orden y con cupo semanal</span>
       </div>
       <div class="pilot-cols">
         <p class="lead" data-i18n-html="pri.audit.p">Mándanos el DXF de un fraccionamiento, <b>en diseño o ya construido</b> (si trabajas en DWG, basta con guardarlo como DXF), con su ubicación. Lo corremos contra el motor y te decimos cuántos lotes y qué porcentaje vendible da, <b>cuántas observaciones normativas tiene y cuáles son las tres principales</b>, con su artículo, y cuántos criterios no se pueden evaluar desde el plano.</p>
-        <p class="lead" data-i18n-html="pri.audit.p2">Te llega por correo en dos días hábiles, por orden de llegada, con marca de agua y sin archivos CAD; si quieres, lo revisamos juntos en 20 minutos. Es preliminar: la lista completa, el plano anotado y la re-revisión son la revisión normativa del proyecto. Si el número no te mueve, nos ahorramos los dos una venta.</p>
+        <p class="lead" data-i18n-html="pri.audit.p2">Te llega por correo, por orden de la fila y con un cupo semanal, con marca de agua y sin archivos CAD; si quieres, lo revisamos juntos en 20 minutos. Es preliminar: la lista completa, el plano anotado y la re-revisión son la revisión normativa del proyecto. Si el número no te mueve, nos ahorramos los dos una venta.</p>
       </div>
       <div class="hero-ctas" style="margin-top:22px">
-        <a class="btn btn-primary" href="#contacto" data-i18n="pri.audit.cta">Pide tu diagnóstico gratuito</a>
+        <a class="btn btn-primary" href="#fila" data-i18n="pri.audit.cta">Únete a la fila y pídelo</a>
       </div>
     </div>
-    <p class="fxnote" style="margin-top:22px" data-i18n-html="pri.self"><b>¿Tu equipo quiere operar la plataforma?</b> Abrimos acceso directo a un grupo reducido de empresas, en programa piloto. En los demás proyectos la operamos nosotros: cada uno sale revisado por quien lo hizo y deja algo en el motor —un caso de prueba, una jurisdicción integrada—. Si te interesa el piloto, dínoslo en el formulario.</p>
+    <p class="fxnote" style="margin-top:22px" data-i18n-html="pri.self"><b>¿Tu equipo quiere operar la plataforma?</b> Desde marzo de 2027 se contrata por suscripción: mira los <a href="#planes">planes</a> y toma tu lugar en la <a href="#fila">fila de lanzamiento</a>. Hasta entonces la operamos nosotros: cada proyecto sale revisado por quien lo hizo y deja algo en el motor —un caso de prueba, una jurisdicción integrada—.</p>
 
     <details class="fold">
       <summary data-i18n="sco.h2">Lo que entra y lo que no. Dicho desde el principio.</summary>
@@ -1404,7 +1698,7 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
     <div class="sec-head">
       <span class="sheet" data-i18n="faq.eyebrow">Preguntas frecuentes</span>
       <h2 data-i18n="faq.h2">Lo que todos preguntan antes de empezar.</h2>
-      <p class="lead" data-i18n-html="faq.lead">Doce respuestas, agrupadas por tema. Si la tuya no está aquí, <a href="#contacto">escríbenos</a> y te respondemos directamente.</p>
+      <p class="lead" data-i18n-html="faq.lead">Trece respuestas, agrupadas por tema. Si la tuya no está aquí, <a href="#contacto">escríbenos</a> y te respondemos directamente.</p>
     </div>
 
     <div class="faq-groups">
@@ -1460,7 +1754,11 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
         </details>
         <details class="qa">
           <summary data-i18n="faq.12.q">¿Puedo contratar el software y operarlo yo?</summary>
-          <div class="a"><p data-i18n="faq.12.a">Sí, en programa piloto: abrimos acceso directo a un grupo reducido de empresas. Para los demás proyectos operamos la plataforma y entregamos el resultado. Si te interesa el piloto, dínoslo en el formulario.</p></div>
+          <div class="a"><p data-i18n-html="faq.12.a">Sí, desde marzo de 2027, por suscripción: Verificar, Diseñar o la Suite completa, con editores y jurisdicciones según el plan, y un plan Explorador gratis. Los precios de lanzamiento están en <a href="#planes">Planes</a>; para entrar primero y con precio fundador, toma tu lugar en la <a href="#fila">fila</a>. Mientras tanto, operamos la plataforma y entregamos el resultado.</p></div>
+        </details>
+        <details class="qa">
+          <summary data-i18n="faq.13.q">¿Cómo funciona la fila de lanzamiento?</summary>
+          <div class="a"><p data-i18n="faq.13.a">Te inscribes con tu correo y siete preguntas, confirmas desde el correo que te llega y recibes tu lugar, tu plan sugerido y un enlace para invitar. El orden: primero las reservas fundador, después las empresas del sector con un proyecto en puerta y después el resto, por orden de llegada; cada persona que invitas y califica te sube 10 lugares, y a ella también. Es gratis, no te obliga a comprar y puedes salir con el enlace de cualquier correo de la fila.</p></div>
         </details>
       </div>
     </div>
@@ -1476,14 +1774,10 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
     </div>
 
     <div class="contact">
-      <!-- Aviso por correo vía FormSubmit (activado el 9-oct-2026): destino principal + copia. Pendiente: sustituir la
-           dirección del action por el alias aleatorio que manda FormSubmit, para no exponerla en el código público. -->
-      <form id="contactForm" action="https://formsubmit.co/jgael04@hotmail.com" method="POST" novalidate>
-        <input type="hidden" name="_cc" value="A00835900@tec.mx">
-        <input type="hidden" name="_subject" value="Master Planning IA — nueva solicitud del sitio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <!-- Desde el 3-dic-2026 manda al Worker de la fila (/api/contacto), que guarda y avisa a contacto@urbanlytica.com.
+           Ya no hay correos personales en el código público (antes: FormSubmit). -->
+      <form id="contactForm" novalidate>
+        <div class="vh" aria-hidden="true"><label for="c-sitio">Sitio web</label><input id="c-sitio" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="f2">
           <div class="field"><label for="f-nombre" data-i18n-html="con.f.name">Nombre <span class="req">*</span></label><input id="f-nombre" name="Nombre" type="text" required autocomplete="name"></div>
           <div class="field"><label for="f-empresa" data-i18n-html="con.f.company">Empresa <span class="req">*</span></label><input id="f-empresa" name="Empresa" type="text" required autocomplete="organization"></div>
@@ -1497,7 +1791,7 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
           <label for="f-interes" data-i18n-html="con.f.interest">Me interesa <span class="req">*</span></label>
           <select id="f-interes" name="Interes" required>
             <option value="" data-i18n="con.f.opt0">Selecciona una opción</option>
-            <option data-i18n="con.f.opt1">Diagnóstico preliminar de mi DXF (sin costo)</option>
+            <option data-i18n="con.f.opt1">Planes y suscripción (marzo de 2027)</option>
             <option data-i18n="con.f.opt3">Revisión normativa de mi proyecto</option>
             <option data-i18n="con.f.opt4">Análisis de factibilidad de un predio</option>
             <option data-i18n="con.f.opt8">Anteproyecto llave en mano</option>
@@ -1510,12 +1804,13 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
         <div class="field"><label for="f-msg" data-i18n="con.f.msg">Cuéntanos de tu proyecto</label><textarea id="f-msg" name="Mensaje" data-i18n-ph="con.f.ph" placeholder="Ej.: predio de 20 ha en Hermosillo, buscamos factibilidad y master plan…"></textarea></div>
         <label class="check"><input type="checkbox" name="Sin_novedades" value="Sí"><span data-i18n="con.f.optout">No deseo recibir novedades ni invitaciones de Urban Lytica.</span></label>
         <p class="form-aviso" data-i18n-html="con.simple"><b>Aviso de privacidad simplificado.</b> Urban Lytica S.A.P.I. de C.V., con domicilio en <span data-fact="domicilio"></span>, es responsable de los datos de este formulario: nombre, empresa, puesto, teléfono, correo y la información de tu proyecto. Los usamos para atender tu solicitud, realizar el diagnóstico o la demostración y preparar tu propuesta (finalidades necesarias) y, si no te opones, para enviarte novedades e invitaciones (finalidades adicionales). Para negarte, marca la casilla de arriba o escribe a <a data-fact="correo"></a>. Consulta el <a href="#aviso-de-privacidad" data-doc-open="privacidad">aviso de privacidad integral</a>.</p>
+        <div id="ts-contacto"></div>
         <button class="btn btn-primary" type="submit" id="submitBtn" data-i18n="con.f.send">Enviar mensaje</button>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       </form>
 
       <div>
-        <p class="lead contact-lead" data-i18n="con.lead">Pide tu diagnóstico sin costo, agenda una demostración con tu propio predio o cotiza una revisión normativa, un análisis de factibilidad o un anteproyecto llave en mano — o hablemos de inversión.</p>
+        <p class="lead contact-lead" data-i18n-html="con.lead">Para la suscripción y el diagnóstico gratis, únete a la <a href="#fila">fila de lanzamiento</a>. Aquí cotizas una revisión normativa, un análisis de factibilidad o un anteproyecto llave en mano, agendas una demostración con tu propio predio o hablamos de inversión.</p>
 
         <h3 style="font-size:1.05rem" data-i18n="con.next.h">Qué sigue después de escribirnos</h3>
         <div class="next">
@@ -1544,13 +1839,15 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
       <dl>
         <dt data-i18n="foot.k.proj">Proyecto</dt><dd translate="no">Master Planning IA</dd>
         <dt data-i18n="foot.k.loc">Ubicación</dt><dd>Hermosillo, Sonora</dd>
-        <dt data-i18n="foot.k.date">Fecha</dt><dd data-i18n="foot.v.date">Octubre de 2026</dd>
+        <dt data-i18n="foot.k.date">Fecha</dt><dd data-i18n="foot.v.date">Diciembre de 2026</dd>
       </dl>
       <dl>
         <dt data-i18n="foot.product">Producto</dt>
         <dd><ul>
           <li><a href="#plataforma" data-i18n="nav.platform">Plataforma</a></li>
           <li><a href="#lamina" data-i18n="foot.sheet">El entregable</a></li>
+          <li><a href="#planes" data-i18n="nav.plans">Planes</a></li>
+          <li><a href="#fila" data-i18n="foot.fila">Fila de lanzamiento</a></li>
           <li><a href="#precios" data-i18n="nav.pricing">Servicios</a></li>
         </ul></dd>
       </dl>
@@ -1586,11 +1883,11 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
   </div>
   <div class="doc-body">
     <h2 id="terminos-titulo" data-i18n="leg.terms">Términos y condiciones</h2>
-    <p class="doc-meta" data-i18n="leg.t.meta">Última actualización: 23 de noviembre de 2026</p>
+    <p class="doc-meta" data-i18n="leg.t.meta">Última actualización: 3 de diciembre de 2026</p>
     <nav class="doc-toc" aria-labelledby="terminos-indice"><b id="terminos-indice" data-i18n="leg.toc">Contenido</b><ol></ol></nav>
     <section class="doc-sec" id="terminos-1" data-i18n-html="leg.t.1"><h3>1. Aceptación y alcance</h3><p>Estos términos regulan el uso del sitio de Master Planning IA y las condiciones generales con las que Urban Lytica S.A.P.I. de C.V. («Urban Lytica») ofrece sus servicios. Al usar el sitio los aceptas; si no estás de acuerdo, te pedimos no usarlo.</p><p>La contratación de cualquier servicio se formaliza mediante una propuesta aceptada o un contrato firmado. En caso de diferencia entre estos términos y lo firmado, prevalece lo firmado.</p></section>
     <section class="doc-sec" id="terminos-2" data-i18n-html="leg.t.2"><h3>2. Quién presta el servicio</h3><p>Urban Lytica S.A.P.I. de C.V., empresa de tecnología urbana con domicilio en <span data-fact="domicilio"></span>, desarrolla y opera Master Planning IA. Contacto: <a data-fact="correo"></a>.</p></section>
-    <section class="doc-sec" id="terminos-3" data-i18n-html="leg.t.3"><h3>3. Qué ofrecemos</h3><p>Urban Lytica opera Master Planning IA y entrega el resultado; el acceso directo a la plataforma se ofrece solo en programa piloto, bajo acuerdo por escrito.</p><ul><li><b>Revisión normativa del proyecto.</b> Revisión de un proyecto que el cliente ya tiene trazado, contra la norma de su municipio: reporte de revisión normativa con cada criterio verificable citado, lo que no se puede evaluar con su motivo, plano anotado, lista de correcciones, una junta y una re-revisión.</li><li><b>Análisis de factibilidad.</b> Alternativas de traza sobre el predio del cliente, comparadas, con el reparto del terreno, la revisión normativa de lo medible, una cuantificación preliminar y una pro forma con los supuestos declarados.</li><li><b>Anteproyecto llave en mano.</b> El proyecto urbano del fraccionamiento o del condominio, conforme al alcance, las rondas de revisión y el calendario de la propuesta, para la revisión y, en su caso, la firma del director responsable del cliente.</li><li><b>Diagnóstico preliminar, sin costo.</b> A partir del DXF de un proyecto, en diseño o ya construido, se estiman el número de lotes y el porcentaje vendible, y se informa cuántas observaciones normativas tiene, cuáles son las tres principales con su artículo y cuántos criterios no se pueden evaluar. Se entrega por correo, por orden de llegada, en dos días hábiles a partir de recibir el archivo, con marca de agua y sin archivos CAD. Es preliminar: no sustituye la revisión normativa ni la revisión de la autoridad.</li></ul><p>Los servicios están dirigidos a empresas y profesionales del desarrollo inmobiliario y del diseño urbano.</p></section>
+    <section class="doc-sec" id="terminos-3" data-i18n-html="leg.t.3"><h3>3. Qué ofrecemos</h3><p>Hoy Urban Lytica opera Master Planning IA y entrega el resultado. A partir de marzo de 2027 la plataforma también se ofrecerá por suscripción, con sus propios términos de servicio, que se publicarán antes de abrir la venta.</p><ul><li><b>Revisión normativa del proyecto.</b> Revisión de un proyecto que el cliente ya tiene trazado, contra la norma de su municipio: reporte de revisión normativa con cada criterio verificable citado, lo que no se puede evaluar con su motivo, plano anotado, lista de correcciones, una junta y una re-revisión.</li><li><b>Análisis de factibilidad.</b> Alternativas de traza sobre el predio del cliente, comparadas, con el reparto del terreno, la revisión normativa de lo medible, una cuantificación preliminar y una pro forma con los supuestos declarados.</li><li><b>Anteproyecto llave en mano.</b> El proyecto urbano del fraccionamiento o del condominio, conforme al alcance, las rondas de revisión y el calendario de la propuesta, para la revisión y, en su caso, la firma del director responsable del cliente.</li><li><b>Diagnóstico preliminar, sin costo.</b> A partir del DXF de un proyecto, en diseño o ya construido, se estiman el número de lotes y el porcentaje vendible, y se informa cuántas observaciones normativas tiene, cuáles son las tres principales con su artículo y cuántos criterios no se pueden evaluar. Se ofrece a quienes están inscritos en la fila de lanzamiento, por orden de la fila y con un cupo semanal; se entrega por correo, con marca de agua y sin archivos CAD. Es preliminar: no sustituye la revisión normativa ni la revisión de la autoridad.</li><li><b>Fila de lanzamiento.</b> Inscribirse es gratis y no obliga a comprar. Da un lugar en el orden de acceso a la suscripción: primero las reservas fundador, después las empresas que cumplen el perfil y después el resto, por orden de llegada; cada invitado que cumple el perfil adelanta 10 lugares a quien lo invitó y a sí mismo. Los precios, fechas y condiciones de lanzamiento publicados son de referencia y pueden cambiar hasta abrir la venta; el precio fundador se limita a 25 cuentas. Urban Lytica puede retirar de la fila las inscripciones falsas, duplicadas o automatizadas.</li></ul><p>Los servicios están dirigidos a empresas y profesionales del desarrollo inmobiliario y del diseño urbano.</p></section>
     <section class="doc-sec" id="terminos-4" data-i18n-html="leg.t.4"><h3>4. Naturaleza del servicio y responsabilidad profesional</h3><p>Master Planning IA es una herramienta de apoyo al diseño urbano y a la verificación normativa. Sus resultados dependen de la calidad de los insumos y distinguen lo que es medible de lo que depende del criterio de la autoridad.</p><p>Urban Lytica no emite permisos, licencias ni autorizaciones, y su análisis no sustituye la resolución de la autoridad competente. La responsabilidad profesional de cada proyecto corresponde al director responsable de obra o al perito que el cliente designe, quien firma con la evidencia que la plataforma le entrega.</p><p>En municipios aún no integrados a detalle, el dictamen se basa en la normativa estatal y federal aplicable y se marca como preliminar. Los análisis de terreno elaborados con modelos de elevación públicos también son preliminares hasta contar con un levantamiento topográfico.</p></section>
     <section class="doc-sec" id="terminos-5" data-i18n-html="leg.t.5"><h3>5. Información normativa</h3><p>La normativa que usa la plataforma se compila de fuentes oficiales y se cita con su documento, artículo, autoridad y fecha de vigencia. Hacemos esfuerzos razonables para que sea exacta y esté actualizada, pero las normas cambian y su interpretación corresponde a la autoridad. La información de este sitio y de la plataforma no constituye asesoría legal.</p></section>
     <section class="doc-sec" id="terminos-6" data-i18n-html="leg.t.6"><h3>6. Precios, facturación e impuestos</h3><p>Los precios publicados son de referencia, pueden cambiar sin previo aviso y no constituyen una oferta vinculante; el precio aplicable es el de la propuesta o el contrato. Los servicios se cotizan y se facturan en pesos mexicanos, antes de IVA.</p><p>Los equivalentes en dólares que muestra el sitio son informativos y se calculan con el tipo de cambio de referencia indicado en la sección de servicios y precios.</p></section>
@@ -1616,16 +1913,16 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
   </div>
   <div class="doc-body">
     <h2 id="aviso-de-privacidad-titulo" data-i18n="leg.p.h">Aviso de privacidad integral</h2>
-    <p class="doc-meta" data-i18n="leg.p.meta">Última actualización: 28 de octubre de 2026 · Conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF, 20 de marzo de 2025)</p>
+    <p class="doc-meta" data-i18n="leg.p.meta">Última actualización: 3 de diciembre de 2026 · Conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF, 20 de marzo de 2025)</p>
     <nav class="doc-toc" aria-labelledby="aviso-de-privacidad-indice"><b id="aviso-de-privacidad-indice" data-i18n="leg.toc">Contenido</b><ol></ol></nav>
     <section class="doc-sec" id="aviso-de-privacidad-1" data-i18n-html="leg.p.1"><h3>1. Responsable del tratamiento</h3><p><b>Urban Lytica S.A.P.I. de C.V.</b> («Urban Lytica»), con domicilio en <span data-fact="domicilio"></span>, es responsable del tratamiento de los datos personales que recaba a través de este sitio, de la plataforma Master Planning IA y de su relación comercial con prospectos y clientes.</p><p>Las solicitudes relacionadas con tus datos las atiende nuestro Departamento de Datos Personales, a cargo de José Gael Astorga Cárdenas, director general, en <a data-fact="correo"></a>.</p></section>
-    <section class="doc-sec" id="aviso-de-privacidad-2" data-i18n-html="leg.p.2"><h3>2. Datos personales que tratamos</h3><p>Tratamos únicamente los datos necesarios para las finalidades de este aviso:</p><ul><li><b>Contacto.</b> Los que escribes en el formulario: nombre, empresa, puesto, correo electrónico, teléfono o WhatsApp, el tema que te interesa y la información de tu proyecto que decidas compartir, como la ubicación, la superficie del predio o el archivo DXF para el diagnóstico.</li><li><b>Relación comercial.</b> Datos de contacto de los representantes y del equipo del cliente; datos de facturación (razón social, RFC, régimen fiscal, domicilio fiscal y uso del CFDI) y, en su caso, los datos bancarios necesarios para pagos y reembolsos.</li><li><b>Uso de la plataforma.</b> Si en el futuro tu empresa contrata acceso a la plataforma: nombre, correo y puesto de cada usuario, sus credenciales de acceso y los registros técnicos de uso (fecha, hora y acciones realizadas).</li><li><b>Navegación.</b> Datos técnicos de conexión, como la dirección IP, el navegador y la fecha y hora de la visita, que registran los proveedores de hospedaje para operar y proteger el sitio.</li></ul><p><b>No solicitamos datos personales sensibles</b> (origen étnico, salud, creencias, opiniones políticas, preferencia sexual u otros de esa naturaleza). Te pedimos no incluirlos en el formulario ni en los archivos que nos compartas.</p></section>
+    <section class="doc-sec" id="aviso-de-privacidad-2" data-i18n-html="leg.p.2"><h3>2. Datos personales que tratamos</h3><p>Tratamos únicamente los datos necesarios para las finalidades de este aviso:</p><ul><li><b>Contacto.</b> Los que escribes en el formulario: nombre, empresa, puesto, correo electrónico, teléfono o WhatsApp, el tema que te interesa y la información de tu proyecto que decidas compartir, como la ubicación, la superficie del predio o el archivo DXF para el diagnóstico.</li><li><b>Fila de lanzamiento.</b> Los que escribes al inscribirte: correo, nombre, empresa, puesto y, si lo das, tu WhatsApp; tus respuestas al cuestionario «Arma tu plan» (a qué se dedica tu empresa, qué necesitas, hectáreas al año, municipios, personas que lo usarían, quién lo operaría y cómo pagarías); cómo nos conociste, la campaña o el enlace de invitación por el que llegaste y las fechas de tu inscripción y tu confirmación.</li><li><b>Relación comercial.</b> Datos de contacto de los representantes y del equipo del cliente; datos de facturación (razón social, RFC, régimen fiscal, domicilio fiscal y uso del CFDI) y, en su caso, los datos bancarios necesarios para pagos y reembolsos.</li><li><b>Uso de la plataforma.</b> Si en el futuro tu empresa contrata acceso a la plataforma: nombre, correo y puesto de cada usuario, sus credenciales de acceso y los registros técnicos de uso (fecha, hora y acciones realizadas).</li><li><b>Navegación.</b> Datos técnicos de conexión, como la dirección IP, el navegador y la fecha y hora de la visita, que registran los proveedores de hospedaje para operar y proteger el sitio.</li></ul><p><b>No solicitamos datos personales sensibles</b> (origen étnico, salud, creencias, opiniones políticas, preferencia sexual u otros de esa naturaleza). Te pedimos no incluirlos en el formulario ni en los archivos que nos compartas.</p></section>
     <section class="doc-sec" id="aviso-de-privacidad-3" data-i18n-html="leg.p.3"><h3>3. Datos de terceros en tus archivos de proyecto</h3><p>Si los planos, expedientes u otros archivos que nos compartes contienen datos personales de terceros —por ejemplo, de propietarios, colindantes o peritos—, los tratamos por cuenta de tu empresa y solo para prestar el servicio contratado. Tu empresa es responsable de contar con el fundamento legal para compartirlos con nosotros.</p></section>
-    <section class="doc-sec" id="aviso-de-privacidad-4" data-i18n-html="leg.p.4"><h3>4. Finalidades necesarias</h3><p>Usamos tus datos para lo siguiente, que es necesario para atenderte y, en su caso, para cumplir la relación que contratas:</p><ul><li>Responder tu solicitud de contacto.</li><li>Realizar el diagnóstico preliminar sin costo o la demostración con tu predio.</li><li>Elaborar, enviar y dar seguimiento a propuestas y cotizaciones.</li><li>Celebrar, administrar y cumplir el contrato: integrar tu jurisdicción, entregar los servicios contratados y atender aclaraciones.</li><li>Facturar, cobrar y, en su caso, reembolsar.</li><li>Mantener la seguridad del sitio y de la plataforma, y cumplir obligaciones legales y requerimientos de autoridad competente.</li></ul><p>Antes de un contrato, tu consentimiento para estas finalidades es tácito: basta con que, habiendo conocido este aviso, nos envíes tus datos (artículo 7 de la Ley). Los datos que derivan del contrato no requieren tu consentimiento (artículo 9, fracción IV). Si te opones a estas finalidades, no podremos atender tu solicitud ni prestarte el servicio.</p></section>
-    <section class="doc-sec" id="aviso-de-privacidad-5" data-i18n-html="leg.p.5"><h3>5. Finalidades adicionales (puedes negarte)</h3><p>Si no te opones, también usaremos tus datos de contacto para:</p><ul><li>Enviarte novedades de Master Planning IA y avisos sobre la normativa que integramos.</li><li>Invitarte a eventos, demostraciones o seminarios en línea.</li><li>Pedirte tu opinión en encuestas de satisfacción y de mejora del producto.</li></ul><p>Estas finalidades requieren tu consentimiento y no son necesarias para atenderte: <b>negarte no afecta tu solicitud ni los servicios que contrates.</b></p></section>
-    <section class="doc-sec" id="aviso-de-privacidad-6" data-i18n-html="leg.p.6"><h3>6. Cómo negarte, limitar el uso de tus datos o revocar tu consentimiento</h3><ul><li>Al enviar el formulario, marca la casilla «No deseo recibir novedades ni invitaciones de Urban Lytica».</li><li>En cualquier momento, escribe a <a data-fact="correo"></a> con el asunto «Limitar uso de datos» o «Revocar consentimiento».</li><li>Cada correo de novedades incluye una forma sencilla de darte de baja.</li></ul><p>La revocación no tiene efectos retroactivos. Te responderemos en los plazos del apartado de derechos ARCO; si una obligación legal nos impide atenderla por completo, te explicaremos por qué.</p></section>
-    <section class="doc-sec" id="aviso-de-privacidad-7" data-i18n-html="leg.p.7"><h3>7. Proveedores que nos apoyan y transferencias</h3><p>Para operar nos apoyamos en proveedores que tratan datos por nuestra cuenta y bajo nuestras instrucciones, como encargados: hospedaje del sitio y de la plataforma, envío del formulario por correo, correo electrónico, almacenamiento en la nube y herramientas de gestión comercial. Algunos tienen servidores fuera de México, por ejemplo en Estados Unidos, y están obligados a mantener la confidencialidad de la información.</p><p><b>No vendemos ni rentamos tus datos.</b> Solo los transferimos a terceros sin tu consentimiento en los supuestos del artículo 36 de la Ley, como cuando lo exige una ley, lo ordena una autoridad competente o es necesario para un contrato celebrado en tu interés. No realizamos transferencias que requieran tu consentimiento; si en el futuro fuera necesario, te lo pediremos antes.</p></section>
-    <section class="doc-sec" id="aviso-de-privacidad-8" data-i18n-html="leg.p.8"><h3>8. Almacenamiento en tu navegador y servicios de terceros</h3><p>Este sitio <b>no usa cookies de analítica ni de publicidad</b>. Guarda en tu propio navegador (almacenamiento local) solo tu preferencia de idioma y de tema claro u oscuro; esa información no se envía a Urban Lytica y puedes borrarla desde la configuración de tu navegador.</p><p>Las tipografías del sitio se cargan desde Google Fonts, que recibe tu dirección IP al entregarlas, y los enlaces a sitios de terceros, como LinkedIn, se rigen por las políticas de esos sitios.</p></section>
+    <section class="doc-sec" id="aviso-de-privacidad-4" data-i18n-html="leg.p.4"><h3>4. Finalidades necesarias</h3><p>Usamos tus datos para lo siguiente, que es necesario para atenderte y, en su caso, para cumplir la relación que contratas:</p><ul><li>Responder tu solicitud de contacto.</li><li>Inscribirte en la fila de lanzamiento: confirmar tu correo, calcular tu lugar y tu plan sugerido, avisarte de tu lugar, de las demos y de la apertura de la suscripción, y darte acceso por orden de la fila.</li><li>Realizar el diagnóstico preliminar sin costo o la demostración con tu predio.</li><li>Elaborar, enviar y dar seguimiento a propuestas y cotizaciones.</li><li>Celebrar, administrar y cumplir el contrato: integrar tu jurisdicción, entregar los servicios contratados y atender aclaraciones.</li><li>Facturar, cobrar y, en su caso, reembolsar.</li><li>Mantener la seguridad del sitio y de la plataforma, y cumplir obligaciones legales y requerimientos de autoridad competente.</li></ul><p>Antes de un contrato, tu consentimiento para estas finalidades es tácito: basta con que, habiendo conocido este aviso, nos envíes tus datos (artículo 7 de la Ley). Los datos que derivan del contrato no requieren tu consentimiento (artículo 9, fracción IV). Si te opones a estas finalidades, no podremos atender tu solicitud ni prestarte el servicio.</p></section>
+    <section class="doc-sec" id="aviso-de-privacidad-5" data-i18n-html="leg.p.5"><h3>5. Finalidades adicionales (puedes negarte)</h3><p>Si no te opones, también usaremos tus datos de contacto para:</p><ul><li>Enviarte novedades de Master Planning IA y avisos sobre la normativa que integramos.</li><li>Invitarte a eventos, demostraciones o seminarios en línea.</li><li>Escribirte por WhatsApp, solo si nos diste tu número y marcaste la casilla que lo autoriza.</li><li>Pedirte tu opinión en encuestas de satisfacción y de mejora del producto.</li></ul><p>Estas finalidades requieren tu consentimiento y no son necesarias para atenderte: <b>negarte no afecta tu solicitud ni los servicios que contrates.</b></p></section>
+    <section class="doc-sec" id="aviso-de-privacidad-6" data-i18n-html="leg.p.6"><h3>6. Cómo negarte, limitar el uso de tus datos o revocar tu consentimiento</h3><ul><li>Al enviar cualquiera de los formularios, marca la casilla «No deseo recibir novedades ni invitaciones de Urban Lytica».</li><li>En cualquier momento, escribe a <a data-fact="correo"></a> con el asunto «Limitar uso de datos» o «Revocar consentimiento».</li><li>Para salir de la fila de lanzamiento, usa el enlace para salir que trae cada correo de la fila.</li><li>Cada correo de novedades incluye una forma sencilla de darte de baja.</li></ul><p>La revocación no tiene efectos retroactivos. Te responderemos en los plazos del apartado de derechos ARCO; si una obligación legal nos impide atenderla por completo, te explicaremos por qué.</p></section>
+    <section class="doc-sec" id="aviso-de-privacidad-7" data-i18n-html="leg.p.7"><h3>7. Proveedores que nos apoyan y transferencias</h3><p>Para operar nos apoyamos en proveedores que tratan datos por nuestra cuenta y bajo nuestras instrucciones, como encargados: hospedaje del sitio y de la plataforma; Cloudflare, que aloja la base de datos de la fila y de los formularios y la verificación contra programas automatizados (Turnstile); Brevo, que envía los correos de la fila y administra la lista de avisos; correo electrónico, almacenamiento en la nube y herramientas de gestión comercial. Algunos tienen servidores fuera de México, por ejemplo en Estados Unidos o en la Unión Europea, y están obligados a mantener la confidencialidad de la información.</p><p><b>No vendemos ni rentamos tus datos.</b> Solo los transferimos a terceros sin tu consentimiento en los supuestos del artículo 36 de la Ley, como cuando lo exige una ley, lo ordena una autoridad competente o es necesario para un contrato celebrado en tu interés. No realizamos transferencias que requieran tu consentimiento; si en el futuro fuera necesario, te lo pediremos antes.</p></section>
+    <section class="doc-sec" id="aviso-de-privacidad-8" data-i18n-html="leg.p.8"><h3>8. Almacenamiento en tu navegador y servicios de terceros</h3><p>Este sitio <b>no usa cookies de analítica ni de publicidad</b>. Guarda en tu propio navegador (almacenamiento local) tu preferencia de idioma y de tema claro u oscuro; si llegaste por una campaña o por un enlace de invitación, de dónde llegaste, y si te inscribes en la fila, el enlace a tu lugar. Nada de eso se envía a Urban Lytica salvo con un formulario que tú envías o para mostrarte tu lugar en la fila, y puedes borrarlo desde la configuración de tu navegador.</p><p>Las tipografías del sitio se cargan desde Google Fonts, que recibe tu dirección IP al entregarlas, y los enlaces a sitios de terceros, como LinkedIn, se rigen por las políticas de esos sitios.</p><p>Los formularios usan Cloudflare Turnstile para distinguir a las personas de los programas automatizados; Turnstile recibe tu dirección IP y datos técnicos de tu navegador, y se rige por la política de privacidad de Cloudflare.</p></section>
     <section class="doc-sec" id="aviso-de-privacidad-9" data-i18n-html="leg.p.9"><h3>9. Conservación y seguridad</h3><p>Conservamos los datos de prospectos hasta 24 meses después del último contacto, y los de clientes durante la relación y los plazos que exigen las disposiciones fiscales y mercantiles. Cumplida la finalidad, los bloqueamos y después los suprimimos.</p><p>Aplicamos medidas de seguridad administrativas, técnicas y físicas para proteger tus datos contra daño, pérdida, alteración o acceso no autorizado, y quienes intervienen en su tratamiento guardan confidencialidad. Si ocurre una vulneración que afecte de forma significativa tus derechos, te la informaremos de inmediato.</p></section>
     <section class="doc-sec" id="aviso-de-privacidad-10" data-i18n-html="leg.p.10"><h3>10. Tus derechos ARCO</h3><p>Puedes <b>acceder</b> a tus datos y conocer cómo los tratamos, pedir su <b>rectificación</b> si son inexactos o están incompletos, solicitar su <b>cancelación</b> u <b>oponerte</b> a su tratamiento por causa legítima.</p><p>Envía tu solicitud a <a data-fact="correo"></a> con el asunto «Derechos ARCO – [derecho que ejerces]» e incluye:</p><ul><li>Tu nombre y un medio para recibir la respuesta.</li><li>Una identificación oficial o, si actúa un representante, su identificación y el documento que acredite la representación.</li><li>La descripción clara de los datos y del derecho que quieres ejercer; para rectificar, indica la corrección y adjunta el documento que la respalde.</li><li>Cualquier otro elemento que nos ayude a localizar tus datos.</li></ul><p>Te comunicaremos la respuesta en un máximo de <b>20 días hábiles</b> desde que recibamos tu solicitud y, si procede, la haremos efectiva dentro de los <b>15 días hábiles</b> siguientes. Ambos plazos pueden ampliarse una sola vez por un periodo igual cuando el caso lo justifique. El trámite es gratuito; solo podrían cobrarse los costos de reproducción o envío, y entregamos la información por correo electrónico en archivos digitales.</p><p>Si no estás de acuerdo con la respuesta o no la recibes, puedes presentar una solicitud de protección de datos ante la <b>Secretaría Anticorrupción y Buen Gobierno</b>, la autoridad competente, dentro de los 15 días hábiles siguientes a nuestra respuesta o, si no respondemos, una vez vencido el plazo de respuesta.</p></section>
     <section class="doc-sec" id="aviso-de-privacidad-11" data-i18n-html="leg.p.11"><h3>11. Menores de edad</h3><p>Este sitio y nuestros servicios están dirigidos a empresas y profesionales. No recabamos de forma intencional datos de menores de edad.</p></section>
@@ -1642,21 +1939,27 @@ dialog.legal-doc::backdrop{background:rgba(8,15,24,.62)}
    los equivalentes en pesos de la página se recalculan solos.
    =========================================================================== */
 var FACTS = {
-  FX: 18.6670,                  // MXN por USD (FIX)
-  FX_DATE_ES: "23 de octubre de 2026",
-  FX_DATE_EN: "October 23, 2026",
+  FX: 19.6772,                  // MXN por USD (FIX publicado por Banxico para el 3-dic-2026)
+  FX_DATE_ES: "3 de diciembre de 2026",
+  FX_DATE_EN: "December 3, 2026",
   FX_SOURCE_ES: "tipo de cambio FIX del Banco de México",
   FX_SOURCE_EN: "Bank of Mexico FIX rate",
   // Domicilio del responsable en los avisos legales (dato de Gael, 8-oct-2026).
   DOMICILIO: "Av. Pascal 44, Col. Las Lomas, C.P. 83293, Hermosillo, Sonora, México",
   // Correo para privacidad y derechos ARCO: contacto@urbanlytica.com (existe desde el 24-oct-2026 y avisa a Gael).
-  CORREO_DATOS: "contacto@urbanlytica.com"
+  CORREO_DATOS: "contacto@urbanlytica.com",
+  // Fila de lanzamiento (3-dic-2026): Worker de Cloudflare con D1 y Brevo. Código en dev/urbanlytica-fila.
+  FILA_API: "https://fila.urbanlytica.com",
+  // Site key del widget de Turnstile (panel de Cloudflare). SIN ELLA NO SE PUBLICA: el Worker rechaza el envío.
+  TURNSTILE_SITEKEY: "0x4AAAAAAGe2risC0eEC_FJI",
+  WHATSAPP: "526624272598"
 };
 
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var store = {
   get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-  set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
+  del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
 };
 
 /* ---------- equivalentes en pesos ---------- */
@@ -1674,6 +1977,12 @@ function applyMXN(){
   document.querySelectorAll("[data-usd]").forEach(function(el){
     el.textContent = usd(parseFloat(el.getAttribute("data-usd")));
   });
+  var notePla = document.getElementById("fxnote-pla");
+  if (notePla){
+    notePla.textContent = (LANG === "en")
+      ? "Launch prices in Mexican pesos, before VAT (16%); they may change until the sale opens. Dollar amounts are for reference only, at " + FACTS.FX.toFixed(4) + " MXN per US dollar (" + FACTS.FX_SOURCE_EN + ", " + FACTS.FX_DATE_EN + ")."
+      : "Precios de lanzamiento en pesos mexicanos, antes de IVA (16 %); pueden cambiar hasta que abra la venta. Los dólares son solo referencia, a " + FACTS.FX.toFixed(4) + " MXN por dólar (" + FACTS.FX_SOURCE_ES + ", " + FACTS.FX_DATE_ES + ").";
+  }
   var note = document.getElementById("fxnote");
   if (note){
     note.textContent = (LANG === "en")
@@ -1695,8 +2004,122 @@ function applyFacts(){
    IDIOMA — el español vive en el HTML; aquí solo el inglés.
    =========================================================================== */
 var EN = {
+"faq.13.a":"You sign up with your email and seven questions, confirm from the email you receive and get your place, your suggested plan and an invitation link. The order: founder reservations first, then industry companies with a project coming up, then everyone else, in order of arrival; each person you invite who qualifies moves you up 10 places, and them too. It is free, carries no obligation to buy and you can leave with the link in any list email.",
+"faq.13.q":"How does the launch list work?",
+"fila.f.send":"Take my place",
+"fila.simple":"<b>Simplified privacy notice.</b> Urban Lytica S.A.P.I. de C.V., with its address at <span data-fact=\"domicilio\"></span>, is the controller of this data. We use it for your place in the list, your suggested plan, launch notices and, if you ask for it, the preliminary check (necessary purposes) and, unless you object, to send you news and invitations; on WhatsApp, only if you allow it. Cloudflare and Brevo store it on our behalf. See the <a href=\"#aviso-de-privacidad\" data-doc-open=\"privacidad\">comprehensive privacy notice</a>.",
+"fila.f.diag":"I want the free preliminary check of a DXF (in list order, with a weekly cap).",
+"fila.f.wa.ok":"I agree to be contacted on WhatsApp about the list and my plan.",
+"fila.f.wa":"WhatsApp (optional)",
+"fila.f.how":"How did you hear about us?",
+"fila.q7.b":"Monthly",
+"fila.q7.a":"Annually",
+"fila.q7":"7 · How would you pay? <span class=\"req\">*</span>",
+"fila.q6.c":"Not sure yet",
+"fila.q6.b":"I would rather you ran it",
+"fila.q6.a":"My team",
+"fila.q6":"6 · Who would run it? <span class=\"req\">*</span>",
+"fila.q5.d":"More than 6",
+"fila.q5.c":"4 to 6",
+"fila.q5.a":"1 or 2",
+"fila.q5":"5 · How many people on your team would use it? <span class=\"req\">*</span>",
+"fila.q4.ph":"E.g.: Hermosillo, Zapopan",
+"fila.q4":"4 · In which municipalities?",
+"fila.q3.e":"Not sure",
+"fila.q3.d":"Over 200",
+"fila.q3.c":"50 to 200",
+"fila.q3.b":"10 to 50",
+"fila.q3.a":"Under 10",
+"fila.q3":"3 · How many hectares do you develop a year? <span class=\"req\">*</span>",
+"fila.q2.d":"Everything, through to the permit file and sales",
+"fila.q2.c":"Both",
+"fila.q2.b":"Design from the site boundary",
+"fila.q2.a":"Check plans we already drew",
+"fila.q2":"2 · What do you need? <span class=\"req\">*</span>",
+"fila.q1.g":"Other",
+"fila.q1.f":"Investor",
+"fila.q1.e":"Government",
+"fila.q1.d":"Builder",
+"fila.q1.c":"Engineer of record or surveyor",
+"fila.q1.b":"Urban design or architecture firm",
+"fila.q1.a":"Developer",
+"fila.q1":"1 · What does your company do? <span class=\"req\">*</span>",
+"fila.f.role":"Role",
+"fila.f.company":"Company",
+"fila.f.name":"Name <span class=\"req\">*</span>",
+"fila.f.email":"Work email <span class=\"req\">*</span>",
+"fila.diag.p":"<b>Free preliminary check of a DXF</b> for people on the list, in list order and with a weekly cap. Tick it in the form.",
+"fila.orden.p":"Founder reservations first; then industry companies — developers, design firms, engineers of record and builders — with a project coming up; then everyone else, in order of arrival. <b>If someone you invite qualifies, you both move up 10 places.</b>",
+"fila.orden.h":"How the list is ordered",
+"fila.o4.p":"The subscription opens: founder reservations first, then the list in order.",
+"fila.o4.t":"March 2027",
+"fila.o3.p":"Paid beta with the first accounts and the founder reservation: 25 places at −20% the first year, for people on the list.",
+"fila.o3.t":"January 2027",
+"fila.o2.p":"Live demos on real sites and, every Friday, the build log of what moved forward.",
+"fila.o2.t":"Dec 17 · Jan 21 · Feb 18",
+"fila.o1.p":"You sign up, confirm your email and get your place and your suggested plan.",
+"fila.o1.t":"Today",
+"fila.olas.h":"How access arrives",
+"fila.lead":"Answer seven questions and we tell you which plan fits you and why, in pesos. Access opens in waves and in list order. Joining is free and carries no obligation to buy.",
+"fila.h2":"Take your place before March.",
+"fila.eyebrow":"Launch list",
+"pla.cta":"Take your place in the list",
+"pla.when":"<b>Available in March 2027.</b> It cannot be bought yet: the founder reservation (25 accounts, −20% the first year on annual billing) opens in January for people on the list.",
+"pla.notes":"<b>Corporate</b>, for multiple offices with SSO and an account manager: from MXN 1,200,000 a year (<span data-usd=\"1200000\"></span>). <b>Add-ons:</b> extra editor, MXN 2,000 a month or 16,000 a year; extra jurisdiction, MXN 2,500 a month or 20,000 a year, and integrating your municipality is still free. With a subscription, the services below cost 15% less.",
+"pla.s.4":"Review of third-party plans, portfolio, guided onboarding and quarterly review",
+"pla.s.3":"CAD View with templates and plotting; sales and inventory viewer",
+"pla.s.2":"Verify and Design, plus permitting and the permit file",
+"pla.s.1":"6 editors · 3 jurisdictions",
+"pla.s.sub.m":"MXN 288,000 a year + VAT · <span data-usd=\"288000\"></span>",
+"pla.s.solo":"Annual only",
+"pla.s.f":"Founder: MXN 230,400 the first year (−20%)",
+"pla.s.sub.a":"Comes to MXN 24,000 a month · <span data-usd=\"288000\"></span> a year",
+"pla.s.for":"Review and design, and take the project through to the permit file and sales.",
+"pla.s.h":"Full Suite",
+"pla.s.tag":"The full cycle · annual only",
+"pla.d.3":"Unlimited projects, hectares and exports",
+"pla.d.2":"Layout and alternatives, editor, terrain, quantities and financials",
+"pla.d.1":"3 editors · 1 jurisdiction",
+"pla.d.sub.m":"<span data-usd=\"18000\"></span> a month",
+"pla.d.f":"Founder: MXN 115,200 the first year (−20%)",
+"pla.d.sub.a":"Comes to MXN 12,000 a month · <span data-usd=\"144000\"></span> a year",
+"pla.d.for":"Lay out the subdivision with saleable lots, a pro forma and the code cited.",
+"pla.d.h":"Design",
+"pla.d.tag":"Lay out from the boundary",
+"pla.v.3":"Unlimited projects and exports",
+"pla.v.2":"Every checkable criterion with document, article and date in force",
+"pla.v.1":"2 editors · 1 jurisdiction",
+"pla.v.sub.m":"<span data-usd=\"9600\"></span> a month",
+"pla.v.f":"Founder: MXN 61,440 the first year (−20%)",
+"pla.v.sub.a":"Comes to MXN 6,400 a month · <span data-usd=\"76800\"></span> a year",
+"pla.v.for":"Check your team's CAD against your municipality's code before you submit it.",
+"pla.v.h":"Verify",
+"pla.v.tag":"Check what you already drew",
+"pla.e.3":"No DXF, Excel or sheet exports",
+"pla.e.2":"Saleable lots and land-use breakdown on screen",
+"pla.e.1":"The subdivision laid out from the site boundary",
+"pla.e.sub":"1 active project · watermarked PDF",
+"pla.e.amt":"Free",
+"pla.e.for":"Generate on your site and see the result, without exporting.",
+"pla.e.h":"Explorer",
+"pla.e.tag":"To try it out",
+"pla.f.m":"The founder price applies to annual billing only",
+"pla.mo":"MXN a month + VAT",
+"pla.yr":"MXN a year + VAT",
+"pla.bill.m":"Monthly",
+"pla.bill.a":"Annual · 8 months' price",
+"pla.bill.aria":"Billing",
+"pla.lead":"From March 2027, Master Planning IA is also available by subscription: you pay per module and per editor, not per project or by size. Unlimited projects, iterations and exports on every paid plan, and viewers are free.",
+"pla.h2":"Your team runs the engine. No charge per hectare.",
+"pla.eyebrow":"Subscription plans · March 2027",
+"hero.quick.btn":"Join the list",
+"hero.quick.ph":"you@company.com",
+"hero.quick.label":"Your work email",
+"hero.launch":"<b>Subscription · March 2027</b> · 25 places at the founder price",
+"foot.fila":"Launch list",
+"nav.plans":"Plans",
 "foot.sheet":"The deliverable",
-"foot.v.date":"October 2026",
+"foot.v.date":"December 2026",
 "foot.k.date":"Date",
 "foot.k.loc":"Location",
 "foot.k.proj":"Project",
@@ -1746,12 +2169,12 @@ var EN = {
 
 
 
-"pri.audit.cta":"Request your free preliminary check",
-"pri.audit.p":"Send us the DXF of a subdivision, <b>in design or already built</b> (if you work in DWG, just save it as DXF), with its location. We run it through the engine and tell you how many lots and what saleable percentage it yields, <b>how many code findings it has and the three most important</b>, each with its article, and how many criteria the plan cannot prove.","pri.audit.p2":"It reaches you by email within two business days, first come first served, watermarked and without CAD files; if you like, we go through it together in 20 minutes. It is preliminary: the full list, the annotated plan and the re-review are the pre-submission code review. If the number does not move you, we both save ourselves a sale.",
-"pri.audit.meta":"You send your DXF · reply within two business days",
+"pri.audit.cta":"Join the list and request it",
+"pri.audit.p":"Send us the DXF of a subdivision, <b>in design or already built</b> (if you work in DWG, just save it as DXF), with its location. We run it through the engine and tell you how many lots and what saleable percentage it yields, <b>how many code findings it has and the three most important</b>, each with its article, and how many criteria the plan cannot prove.","pri.audit.p2":"It reaches you by email, in list order and within a weekly cap, watermarked and without CAD files; if you like, we go through it together in 20 minutes. It is preliminary: the full list, the annotated plan and the re-review are the pre-submission code review. If the number does not move you, we both save ourselves a sale.",
+"pri.audit.meta":"For people on the list · in list order, with a weekly cap",
 "pri.audit.price":"free",
 "pri.audit.h":"Preliminary check",
-"nav.menu":"Open menu","nav.menu.t":"MENU","nav.platform":"Platform","nav.pricing":"Services","nav.company":"Company","nav.faq":"FAQ","nav.cta":"Free preliminary check",
+"nav.menu":"Open menu","nav.menu.t":"MENU","nav.platform":"Platform","nav.pricing":"Services","nav.company":"Company","nav.faq":"FAQ","nav.cta":"Join the list",
 "hero.eyebrow":"For land developers and homebuilders",
 "hero.h1":"Entitlement feasibility and lot yield, <em>in a fraction of the traditional timeline</em>.",
 "hero.lead":"From your site boundary, our engine lays out the full subdivision in minutes and tells you how many saleable lots it yields, what it is worth and what your municipality’s code allows — with the article cited. And if your team already drew it in AutoCAD, we review the plan before you submit it and tell you what to fix.",
@@ -1784,7 +2207,7 @@ var EN = {
 "how.4.t":"We compare and refine","how.4.p":"Compliant alternatives, side by side. We adjust streets, roundabouts, cul-de-sacs, blocks and lots to your judgement, round after round.",
 "how.5.t":"We deliver","how.5.p":"Layered DXF ready to plot, GeoJSON, a code report with cited articles and financial analysis, depending on the service.",
 "mod.eyebrow":"The platform","mod.h2":"Two modules, one engine: feasibility before you build, review before you submit.",
-"mod.lead":"The <b>generator</b> turns a site boundary into a master plan with its lot yield: the feasibility study before you build. The <b>reviewer</b> takes the CAD your team already drew and checks it against the code before you submit. Both read the same verified municipal code. We operate them and you receive the result, or your team uses them in the pilot programme.",
+"mod.lead":"The <b>generator</b> turns a site boundary into a master plan with its lot yield: the feasibility study before you build. The <b>reviewer</b> takes the CAD your team already drew and checks it against the code before you submit. Both read the same verified municipal code. Today we operate them and you receive the result; from March 2027, your team uses them by subscription.",
 "mod.gen.t":"Procedural generation","mod.gen.s":"From boundary to a complete master plan",
 "mod.gen.p1":"A deterministic geometric engine — not an image generator. It lays out the hierarchical street network with typical sections, turning radii and turnarounds; plats every block with guaranteed street frontage; and distributes land uses — saleable, streets, parks, community facilities and dedications — with their area schedule.",
 "mod.gen.p2":"Each street’s cross section is resolved against the legal minimum for its hierarchy and direction of travel, not against a generic width. Every lot is born with street frontage, and the area schedule flags any that falls outside tolerance.",
@@ -1906,7 +2329,7 @@ var EN = {
 "co.ods.p":"The shape of a subdivision is decided once and conditions its residents for decades: how much land is used, how much open space remains, how far each lot sits from a park, whether the city sprawls or consolidates. Today that decision is made with two or three alternatives drawn by hand and with no code verification until the end. Bringing that cost down to minutes is not only a saving for the developer: it means the most compliant, best-yielding alternative stops being the most expensive one to explore.",
 "co.cta":"Talk about investment or acceleration",
 "faq.eyebrow":"Frequently asked questions","faq.h2":"What everyone asks before starting.",
-"faq.lead":"Twelve answers, grouped by topic. If yours isn’t here, <a href=\"#contacto\">write to us</a> and we’ll answer you directly.",
+"faq.lead":"Thirteen answers, grouped by topic. If yours isn’t here, <a href=\"#contacto\">write to us</a> and we’ll answer you directly.",
 "faq.g1":"Product and code","faq.g2":"Engagement and responsibility",
 "faq.1.q":"How do you verify code compliance?",
 "faq.1.a":"Measurable rules — maximum block length, minimum street section, lot frontage, land dedication — are applied while generating, and the code report then reviews the complete plan. Every engine parameter has a documented source — municipal ordinance, official gazette, federal standard — and an effective date, and the report cites the exact article behind each code check, including those that fail or could not be evaluated. Your responsible engineer or the municipal reviewer can verify each citation independently. That traceability is the product.",
@@ -1932,16 +2355,16 @@ var EN = {
 "faq.11.q":"How long does it take?",
 "faq.11.a":"The code review, in 3 business days from your DXF; the feasibility study, in 5 business days from the boundary and the brief; the turnkey master plan, in 6 to 11 weeks depending on site area — up to 10 ha, 6 to 7; 10–30 ha, 7 to 9; 30–60 ha, 9 to 11; over 60 ha, by proposal. Everything counts from when we receive your complete inputs, and timelines shift day for day if inputs arrive late: that is written into the proposal rather than assumed, because it is the most neglected part and the one that derails most projects. If your municipality is not yet integrated, we integrate it at no cost and tell you the timeline when we quote.",
 "faq.12.q":"Can I license the software and operate it myself?",
-"faq.12.a":"Yes, in a pilot programme: we are opening direct access to a small group of companies. For all other projects we operate the platform and deliver the result. If you are interested in the pilot, tell us in the form.",
+"faq.12.a":"Yes, from March 2027, by subscription: Verify, Design or the full Suite, with editors and jurisdictions by plan, plus a free Explorer plan. Launch prices are under <a href=\"#planes\">Plans</a>; to get in first and at the founder price, take your place in the <a href=\"#fila\">list</a>. Until then, we run the platform and deliver the result.",
 "con.eyebrow":"Contact","con.h2":"Let’s talk about your next development.",
-"con.lead":"Request your free preliminary check, book a demonstration with your own site, or get a quote for a code review, a feasibility study or a turnkey master plan — or let’s talk about investment.",
+"con.lead":"For the subscription and the free preliminary check, join the <a href=\"#fila\">launch list</a>. Here you can get a quote for a code review, a feasibility study or a turnkey master plan, book a demonstration with your own site, or talk to us about investment.",
 "con.next.h":"What happens after you write",
 "con.next.1.t":"A reply within 24 business hours","con.next.1.p":", with where to send your DXF or a date for the demonstration.",
 "con.next.2.t":"A demonstration with your real site","con.next.2.p":": bring the boundary — coordinates, KML or a drawing — and we generate live.",
 "con.next.3.t":"A clear next step","con.next.3.p":": review, feasibility or turnkey master plan. We tell you which suits your case, even when it is the cheapest one.",
 "con.f.name":"Name <span class=\"req\">*</span>","con.f.company":"Company <span class=\"req\">*</span>","con.f.role":"Role","con.f.phone":"Phone or WhatsApp",
 "con.f.email":"Email <span class=\"req\">*</span>","con.f.interest":"I’m interested in <span class=\"req\">*</span>",
-"con.f.opt0":"Select an option","con.f.opt1":"Preliminary check of my DXF (free)","con.f.opt2":"A demonstration with my site",
+"con.f.opt0":"Select an option","con.f.opt1":"Plans and subscription (March 2027)","con.f.opt2":"A demonstration with my site",
 "con.f.opt3":"Code review of my plan","con.f.opt4":"Feasibility study for a site",
 "con.f.opt5":"Integrate my municipality’s code","con.f.opt6":"Investment, accelerators or partnerships","con.f.opt7":"Other","con.f.msg":"Tell us about your project","con.f.ph":"E.g.: a 20 ha site in Hermosillo, we need feasibility and a master plan…","con.f.send":"Send message",
 "foot.about":"Master Planning IA is a product of <b>Urban Lytica S.A.P.I. de C.V.</b> — Hermosillo, Sonora, Mexico.",
@@ -1953,13 +2376,13 @@ var EN = {
 "leg.close":"Close",
 "leg.toc":"Contents",
 "leg.p.h":"Comprehensive privacy notice",
-"leg.t.meta":"Last updated: 23 November 2026 · English translation for reference; the Spanish version prevails",
-"leg.p.meta":"Last updated: 28 October 2026 · Under the Federal Law on the Protection of Personal Data Held by Private Parties (DOF, 20 March 2025) · English translation for reference; the Spanish version prevails",
+"leg.t.meta":"Last updated: 3 December 2026 · English translation for reference; the Spanish version prevails",
+"leg.p.meta":"Last updated: 3 December 2026 · Under the Federal Law on the Protection of Personal Data Held by Private Parties (DOF, 20 March 2025) · English translation for reference; the Spanish version prevails",
 "con.f.optout":"I do not wish to receive news or invitations from Urban Lytica.",
 "con.simple":"<b>Simplified privacy notice.</b> Urban Lytica S.A.P.I. de C.V., with its address at <span data-fact=\"domicilio\"></span>, is the controller of the data in this form: name, company, role, phone, email and your project information. We use it to handle your request, run the preliminary check or the demonstration and prepare your proposal (necessary purposes) and, unless you object, to send you news and invitations (additional purposes). To refuse, tick the box above or write to <a data-fact=\"correo\"></a>. See the <a href=\"#aviso-de-privacidad\" data-doc-open=\"privacidad\">comprehensive privacy notice</a>.",
 "leg.t.1":"<h3>1. Acceptance and scope</h3><p>These terms govern the use of the Master Planning IA website and the general conditions under which Urban Lytica S.A.P.I. de C.V. (“Urban Lytica”) offers its services. By using the site you accept them; if you do not agree, please do not use it.</p><p>Any service is contracted through an accepted proposal or a signed contract. Where these terms and the signed document differ, the signed document prevails.</p>",
 "leg.t.2":"<h3>2. Who provides the service</h3><p>Urban Lytica S.A.P.I. de C.V., an urban technology company with its address at <span data-fact=\"domicilio\"></span>, develops and operates Master Planning IA. Contact: <a data-fact=\"correo\"></a>.</p>",
-"leg.t.3":"<h3>3. What we offer</h3><p>Urban Lytica operates Master Planning IA and delivers the result; direct access to the platform is offered only in a pilot programme, under a written agreement.</p><ul><li><b>Pre-submission code review.</b> A review of a project the client has already drawn, against its municipality’s code: a code review report with every checkable criterion cited, what cannot be assessed with its reason, an annotated plan, a list of corrections, a meeting and one re-review.</li><li><b>Feasibility study.</b> Layout alternatives on the client’s site, compared, with the land-use breakdown, a code check of everything measurable, preliminary quantities and a pro forma with stated assumptions.</li><li><b>Turnkey master plan.</b> The design of the subdivision or private-street development, according to the scope, review rounds and schedule in the proposal, for review and, where appropriate, signature by the client’s engineer of record.</li><li><b>Preliminary check, free of charge.</b> From the DXF of a project, in design or already built, we estimate the number of lots and the saleable percentage and report how many code findings it has, the three most important with their article, and how many criteria cannot be assessed. It is delivered by email, first come first served, within two business days of receiving the file, watermarked and without CAD files. It is preliminary: it does not replace the code review or the authority’s review.</li></ul><p>The services are intended for companies and professionals in land development and urban design.</p>",
+"leg.t.3":"<h3>3. What we offer</h3><p>Today Urban Lytica operates Master Planning IA and delivers the result. From March 2027 the platform will also be offered by subscription, under its own terms of service, to be published before the sale opens.</p><ul><li><b>Pre-submission code review.</b> A review of a project the client has already drawn, against its municipality’s code: a code review report with every checkable criterion cited, what cannot be assessed with its reason, an annotated plan, a list of corrections, a meeting and one re-review.</li><li><b>Feasibility study.</b> Layout alternatives on the client’s site, compared, with the land-use breakdown, a code check of everything measurable, preliminary quantities and a pro forma with stated assumptions.</li><li><b>Turnkey master plan.</b> The design of the subdivision or private-street development, according to the scope, review rounds and schedule in the proposal, for review and, where appropriate, signature by the client’s engineer of record.</li><li><b>Preliminary check, free of charge.</b> From the DXF of a project, in design or already built, we estimate the number of lots and the saleable percentage and report how many code findings it has, the three most important with their article, and how many criteria cannot be assessed. It is offered to people registered on the launch list, in list order and within a weekly cap; it is delivered by email, watermarked and without CAD files. It is preliminary: it does not replace the code review or the authority’s review.</li><li><b>Launch list.</b> Joining is free and carries no obligation to buy. It gives a place in the order of access to the subscription: founder reservations first, then companies that fit the profile, then everyone else, in order of arrival; each invitee who fits the profile moves both the person who invited them and themselves up 10 places. Published launch prices, dates and conditions are for reference and may change until the sale opens; the founder price is limited to 25 accounts. Urban Lytica may remove false, duplicate or automated registrations from the list.</li></ul><p>The services are intended for companies and professionals in land development and urban design.</p>",
 "leg.t.4":"<h3>4. Nature of the service and professional responsibility</h3><p>Master Planning IA is a tool that supports urban design and code verification. Its results depend on the quality of the inputs and distinguish what is measurable from what depends on the authority’s discretion.</p><p>Urban Lytica does not issue permits, licences or authorisations, and its analysis does not replace the decision of the competent authority. Professional responsibility for each project rests with the responsible engineer or licensed professional appointed by the client, who signs with the evidence the platform provides.</p><p>In municipalities not yet integrated in detail, the review relies on the applicable state and federal code and is marked as preliminary. Terrain analyses based on public elevation models are also preliminary until a topographic survey is available.</p>",
 "leg.t.5":"<h3>5. Code information</h3><p>The code the platform uses is compiled from official sources and cited with its document, article, authority and effective date. We make reasonable efforts to keep it accurate and current, but regulations change and their interpretation belongs to the authority. Information on this site and the platform is not legal advice.</p>",
 "leg.t.6":"<h3>6. Prices, invoicing and taxes</h3><p>Published prices are for reference, may change without notice and are not a binding offer; the applicable price is the one in the proposal or contract. Services are quoted and invoiced in Mexican pesos, before VAT.</p><p>Dollar equivalents shown on the site are informative and calculated with the reference exchange rate stated in the services and pricing section.</p>",
@@ -1976,13 +2399,13 @@ var EN = {
 "leg.t.17":"<h3>17. Changes</h3><p>Urban Lytica may update these terms. The version in force is the one published on this site with its last-updated date; changes do not affect contracts already signed.</p>",
 "leg.t.18":"<h3>18. Governing law and jurisdiction</h3><p>These terms are governed by the laws of the United Mexican States. For their interpretation and enforcement, the parties submit to the competent courts of Hermosillo, Sonora, waiving any other venue that may correspond to them by reason of their present or future domicile.</p>",
 "leg.p.1":"<h3>1. Data controller</h3><p><b>Urban Lytica S.A.P.I. de C.V.</b> (“Urban Lytica”), with its address at <span data-fact=\"domicilio\"></span>, is the controller of the personal data it collects through this site, the Master Planning IA platform and its commercial relationship with prospects and clients.</p><p>Requests about your data are handled by our Personal Data Department, led by José Gael Astorga Cárdenas, chief executive, at <a data-fact=\"correo\"></a>.</p>",
-"leg.p.2":"<h3>2. Personal data we process</h3><p>We process only the data needed for the purposes in this notice:</p><ul><li><b>Contact.</b> What you enter in the form: name, company, role, email, phone or WhatsApp, the topic you are interested in and the project information you choose to share, such as the site’s location or area, or the DXF file for the preliminary check.</li><li><b>Commercial relationship.</b> Contact details of the client’s representatives and team; invoicing data (legal name, RFC tax ID, tax regime, tax address and CFDI use) and, where applicable, the bank details needed for payments and refunds.</li><li><b>Platform use.</b> If your company contracts platform access in the future: each user’s name, email and role, their access credentials and technical usage logs (date, time and actions taken).</li><li><b>Browsing.</b> Technical connection data, such as IP address, browser and date and time of the visit, recorded by hosting providers to operate and protect the site.</li></ul><p><b>We do not request sensitive personal data</b> (ethnic origin, health, beliefs, political opinions, sexual preference or similar). Please do not include it in the form or in the files you share with us.</p>",
+"leg.p.2":"<h3>2. Personal data we process</h3><p>We process only the data needed for the purposes in this notice:</p><ul><li><b>Contact.</b> What you enter in the form: name, company, role, email, phone or WhatsApp, the topic you are interested in and the project information you choose to share, such as the site’s location or area, or the DXF file for the preliminary check.</li><li><b>Launch list.</b> What you enter when you sign up: email, name, company, role and, if you give it, your WhatsApp; your answers to the “Build your plan” questionnaire (what your company does, what you need, hectares per year, municipalities, people who would use it, who would run it and how you would pay); how you heard about us, the campaign or invitation link you came from, and the dates of your sign-up and confirmation.</li><li><b>Commercial relationship.</b> Contact details of the client’s representatives and team; invoicing data (legal name, RFC tax ID, tax regime, tax address and CFDI use) and, where applicable, the bank details needed for payments and refunds.</li><li><b>Platform use.</b> If your company contracts platform access in the future: each user’s name, email and role, their access credentials and technical usage logs (date, time and actions taken).</li><li><b>Browsing.</b> Technical connection data, such as IP address, browser and date and time of the visit, recorded by hosting providers to operate and protect the site.</li></ul><p><b>We do not request sensitive personal data</b> (ethnic origin, health, beliefs, political opinions, sexual preference or similar). Please do not include it in the form or in the files you share with us.</p>",
 "leg.p.3":"<h3>3. Third-party data in your project files</h3><p>If the drawings, records or other files you share contain personal data of third parties — for example, owners, neighbours or licensed professionals — we process it on behalf of your company and only to provide the contracted service. Your company is responsible for having the legal basis to share it with us.</p>",
-"leg.p.4":"<h3>4. Necessary purposes</h3><p>We use your data for the following, which is necessary to respond to you and, where applicable, to fulfil the relationship you contract:</p><ul><li>Responding to your contact request.</li><li>Running the free preliminary check or the demonstration with your site.</li><li>Preparing, sending and following up on proposals and quotes.</li><li>Entering into, managing and performing the contract: integrating your jurisdiction, delivering the contracted services and handling queries.</li><li>Invoicing, collecting and, where applicable, refunding.</li><li>Keeping the site and platform secure, and complying with legal obligations and requests from competent authorities.</li></ul><p>Before a contract, your consent to these purposes is tacit: it is enough that, having seen this notice, you send us your data (Article 7 of the Law). Data arising from the contract does not require your consent (Article 9, section IV). If you object to these purposes, we will not be able to handle your request or provide the service.</p>",
-"leg.p.5":"<h3>5. Additional purposes (you may refuse)</h3><p>Unless you object, we will also use your contact details to:</p><ul><li>Send you news about Master Planning IA and updates on the code we integrate.</li><li>Invite you to events, demonstrations or webinars.</li><li>Ask for your opinion in satisfaction and product-improvement surveys.</li></ul><p>These purposes require your consent and are not necessary to serve you: <b>refusing does not affect your request or any service you contract.</b></p>",
-"leg.p.6":"<h3>6. How to refuse, limit the use of your data or withdraw consent</h3><ul><li>When sending the form, tick “I do not wish to receive news or invitations from Urban Lytica”.</li><li>At any time, write to <a data-fact=\"correo\"></a> with the subject “Limit use of data” or “Withdraw consent”.</li><li>Every news email includes a simple way to unsubscribe.</li></ul><p>Withdrawal has no retroactive effect. We will respond within the periods in the ARCO rights section; if a legal obligation prevents us from fully honouring it, we will explain why.</p>",
-"leg.p.7":"<h3>7. Service providers and transfers</h3><p>To operate, we rely on providers that process data on our behalf and under our instructions, as processors: website and platform hosting, form delivery by email, email, cloud storage and commercial management tools. Some have servers outside Mexico, for example in the United States, and are bound to keep the information confidential.</p><p><b>We do not sell or rent your data.</b> We transfer it to third parties without your consent only in the cases of Article 36 of the Law, such as when required by law, ordered by a competent authority or necessary for a contract entered into in your interest. We make no transfers that require your consent; should one become necessary, we will ask for it first.</p>",
-"leg.p.8":"<h3>8. Storage in your browser and third-party services</h3><p>This site <b>does not use analytics or advertising cookies</b>. It stores in your own browser (local storage) only your language and light or dark theme preference; that information is not sent to Urban Lytica and you can delete it in your browser settings.</p><p>The site’s typefaces are loaded from Google Fonts, which receives your IP address when serving them, and links to third-party sites such as LinkedIn are governed by those sites’ policies.</p>",
+"leg.p.4":"<h3>4. Necessary purposes</h3><p>We use your data for the following, which is necessary to respond to you and, where applicable, to fulfil the relationship you contract:</p><ul><li>Responding to your contact request.</li><li>Signing you up to the launch list: confirming your email, calculating your place and your suggested plan, telling you about your place, the demos and the opening of the subscription, and giving you access in list order.</li><li>Running the free preliminary check or the demonstration with your site.</li><li>Preparing, sending and following up on proposals and quotes.</li><li>Entering into, managing and performing the contract: integrating your jurisdiction, delivering the contracted services and handling queries.</li><li>Invoicing, collecting and, where applicable, refunding.</li><li>Keeping the site and platform secure, and complying with legal obligations and requests from competent authorities.</li></ul><p>Before a contract, your consent to these purposes is tacit: it is enough that, having seen this notice, you send us your data (Article 7 of the Law). Data arising from the contract does not require your consent (Article 9, section IV). If you object to these purposes, we will not be able to handle your request or provide the service.</p>",
+"leg.p.5":"<h3>5. Additional purposes (you may refuse)</h3><p>Unless you object, we will also use your contact details to:</p><ul><li>Send you news about Master Planning IA and updates on the code we integrate.</li><li>Invite you to events, demonstrations or webinars.</li><li>Message you on WhatsApp, only if you gave us your number and ticked the box that allows it.</li><li>Ask for your opinion in satisfaction and product-improvement surveys.</li></ul><p>These purposes require your consent and are not necessary to serve you: <b>refusing does not affect your request or any service you contract.</b></p>",
+"leg.p.6":"<h3>6. How to refuse, limit the use of your data or withdraw consent</h3><ul><li>When sending either form, tick “I do not wish to receive news or invitations from Urban Lytica”.</li><li>At any time, write to <a data-fact=\"correo\"></a> with the subject “Limit use of data” or “Withdraw consent”.</li><li>To leave the launch list, use the exit link included in every list email.</li><li>Every news email includes a simple way to unsubscribe.</li></ul><p>Withdrawal has no retroactive effect. We will respond within the periods in the ARCO rights section; if a legal obligation prevents us from fully honouring it, we will explain why.</p>",
+"leg.p.7":"<h3>7. Service providers and transfers</h3><p>To operate, we rely on providers that process data on our behalf and under our instructions, as processors: website and platform hosting; Cloudflare, which hosts the database for the list and the forms and the check against automated programs (Turnstile); Brevo, which sends the list emails and manages the mailing list; email, cloud storage and commercial management tools. Some have servers outside Mexico, for example in the United States or the European Union, and are bound to keep the information confidential.</p><p><b>We do not sell or rent your data.</b> We transfer it to third parties without your consent only in the cases of Article 36 of the Law, such as when required by law, ordered by a competent authority or necessary for a contract entered into in your interest. We make no transfers that require your consent; should one become necessary, we will ask for it first.</p>",
+"leg.p.8":"<h3>8. Storage in your browser and third-party services</h3><p>This site <b>does not use analytics or advertising cookies</b>. It stores in your own browser (local storage) your language and light or dark theme preference; if you arrived through a campaign or an invitation link, where you came from; and, if you join the list, the link to your place. None of it is sent to Urban Lytica except with a form you submit or to show you your place in the list, and you can delete it in your browser settings.</p><p>The site’s typefaces are loaded from Google Fonts, which receives your IP address when serving them, and links to third-party sites such as LinkedIn are governed by those sites’ policies.</p><p>The forms use Cloudflare Turnstile to tell people apart from automated programs; Turnstile receives your IP address and technical data from your browser, and is governed by Cloudflare’s privacy policy.</p>",
 "leg.p.9":"<h3>9. Retention and security</h3><p>We keep prospects’ data for up to 24 months after the last contact, and clients’ data for the duration of the relationship and the periods required by tax and commercial law. Once the purpose is fulfilled, we block the data and then delete it.</p><p>We apply administrative, technical and physical security measures to protect your data against damage, loss, alteration or unauthorised access, and everyone involved in processing it is bound to confidentiality. If a breach significantly affects your rights, we will inform you immediately.</p>",
 "leg.p.10":"<h3>10. Your ARCO rights</h3><p>You may <b>access</b> your data and learn how we process it, request its <b>rectification</b> if it is inaccurate or incomplete, request its <b>cancellation</b>, or <b>object</b> to its processing on legitimate grounds.</p><p>Send your request to <a data-fact=\"correo\"></a> with the subject “ARCO rights – [right you are exercising]”, including:</p><ul><li>Your name and a means to receive the response.</li><li>An official ID or, if a representative acts for you, their ID and the document proving representation.</li><li>A clear description of the data and the right you wish to exercise; to rectify, state the correction and attach supporting documentation.</li><li>Any other information that helps us locate your data.</li></ul><p>We will communicate our response within <b>20 business days</b> of receiving your request and, if it is upheld, make it effective within the following <b>15 business days</b>. Both periods may be extended once for an equal period when the case justifies it. The procedure is free of charge; only reproduction or delivery costs may be charged, and we deliver the information by email in digital files.</p><p>If you disagree with the response or do not receive one, you may file a data protection request with the <b>Secretaría Anticorrupción y Buen Gobierno</b>, the competent authority, within 15 business days of our response or, if we do not respond, once the response period has expired.</p>",
 "leg.p.11":"<h3>11. Minors</h3><p>This site and our services are intended for companies and professionals. We do not knowingly collect data from minors.</p>",
@@ -2054,7 +2477,7 @@ var EN = {
 "pri.tab.r7.b":"A 30-minute meeting to go through it",
 "pri.tab.r7.c":"Item 1 · subdivision design, MXN 62,000 <small data-usd=\"62000\"></small> per ha. Item 2 · earthworks, grades and hydrology, MXN 21,000 <small data-usd=\"21000\"></small> per ha",
 "pri.tab.note":"Amounts before VAT (16%), on the site’s gross area. Timelines run from complete inputs and shift day for day if inputs arrive late. Fixed price: it does not change with hours spent or with the iterations within the contracted scope.",
-"pri.self":"<b>Want your team to run the platform?</b> We are opening direct access to a small group of companies, in a pilot programme. For all other projects we run it ourselves: each one is checked by the people who produced it and leaves something in the engine — a test case, a jurisdiction encoded. If you are interested in the pilot, tell us in the form.",
+"pri.self":"<b>Want your team to run the platform?</b> From March 2027 it is available by subscription: see the <a href=\"#planes\">plans</a> and take your place in the <a href=\"#fila\">launch list</a>. Until then we run it ourselves: every project is checked by the people who produced it and leaves something in the engine — a test case, a jurisdiction encoded.",
 "con.f.opt8":"Turnkey master plan",
 };
 
@@ -2116,6 +2539,7 @@ function setLang(lang){
   applyMXN();
   applyFacts();
   document.querySelectorAll("dialog.legal-doc").forEach(buildToc);
+  filaPinta();
   store.set("mpia-lang", LANG);
 }
 
@@ -2154,36 +2578,312 @@ nl.addEventListener("click", function(e){
 document.getElementById("themeBtn").addEventListener("click", function(){ setTheme(!currentDark()); });
 document.getElementById("langBtn").addEventListener("click", function(){ setLang(LANG === "en" ? "es" : "en"); });
 
-/* formulario: el POST real solo ocurre en el dominio propio; en cualquier
-   otro lado (artifact, preview local) se intercepta y se da el correo. */
-var form = document.getElementById("contactForm"), msg = document.getElementById("formMsg");
+/* ===========================================================================
+   FILA DE LANZAMIENTO Y FORMULARIOS (3-dic-2026)
+   Los dos formularios mandan JSON al Worker de Cloudflare (FACTS.FILA_API), que guarda en D1,
+   calcula el lugar y manda los correos con Brevo. En localhost van al Worker local
+   (npx wrangler dev --env dev --port 8787) con la llave de prueba de Turnstile, que siempre pasa.
+   En el artifact de Claude o abierto como archivo no se puede enviar: se avisa y se da el WhatsApp.
+   =========================================================================== */
+var ES_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+var API_FILA = ES_LOCAL ? "http://localhost:8787" : FACTS.FILA_API;
+var TS_KEY = ES_LOCAL ? "1x00000000000000000000AA" : FACTS.TURNSTILE_SITEKEY;
+function porId(id){ return document.getElementById(id); }
+function t2(es, en){ return LANG === "en" ? en : es; }
+function esVistaPrevia(){
+  var host = location.hostname;
+  return location.protocol === "file:" || !host ||
+         /(^|\.)claude\.ai$/.test(host) || /claudeusercontent\.com$/.test(host) || /\.usercontent\.goog$/.test(host);
+}
+function pesos(n){ return "$" + n.toLocaleString("es-MX") + " MXN (" + usd(n) + ")"; }
+function junta(a, b){ for (var k in b) if (Object.prototype.hasOwnProperty.call(b, k)) a[k] = b[k]; return a; }
+function origenVisita(){
+  var u = {};
+  try { u = JSON.parse(store.get("mpia-utm") || "{}") || {}; } catch (e) {}
+  return { utm_source: u.utm_source || "", utm_medium: u.utm_medium || "", utm_campaign: u.utm_campaign || "",
+           utm_content: u.utm_content || "", pagina: location.pathname };
+}
+function postJSON(ruta, datos){
+  return fetch(API_FILA + ruta, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(datos) })
+    .then(function(r){ return r.json().catch(function(){ return { ok: false, error: "red" }; }); });
+}
+var MSG_RED = function(){ return t2("No pudimos enviarlo. Inténtalo de nuevo o escríbenos por WhatsApp al 662 427 2598.",
+                                    "We could not send it. Try again or message us on WhatsApp at +52 662 427 2598."); };
+var MSG_VISTA = function(){ return t2("Esta vista previa no puede enviar formularios. Entra a urbanlytica.com o escríbenos por WhatsApp al 662 427 2598.",
+                                      "This preview cannot send forms. Go to urbanlytica.com or message us on WhatsApp at +52 662 427 2598."); };
+
+/* ---- Turnstile: se carga al primer contacto con un formulario, invisible salvo que pida interacción ---- */
+var TS = { cargado: false, ids: {} };
+function montarTS(id){
+  var nodo = porId(id);
+  if (!nodo || TS.ids[id] !== undefined || !window.turnstile || !TS_KEY) return;
+  TS.ids[id] = window.turnstile.render(nodo, { sitekey: TS_KEY, appearance: "interaction-only", language: LANG === "en" ? "en" : "es" });
+}
+function cargarTurnstile(){
+  if (TS.cargado || esVistaPrevia() || !TS_KEY) return;
+  TS.cargado = true;
+  window.ulTurnstile = function(){ montarTS("ts-fila"); montarTS("ts-contacto"); };
+  var s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ulTurnstile";
+  s.async = true; s.defer = true;
+  document.head.appendChild(s);
+}
+function tokenTS(id){
+  return new Promise(function(listo){
+    var t0 = Date.now();
+    (function intenta(){
+      var tok = (window.turnstile && TS.ids[id] !== undefined) ? window.turnstile.getResponse(TS.ids[id]) : "";
+      if (tok || Date.now() - t0 > 10000 || !TS_KEY) return listo(tok || "");
+      setTimeout(intenta, 250);
+    })();
+  });
+}
+function resetTS(id){ if (window.turnstile && TS.ids[id] !== undefined) window.turnstile.reset(TS.ids[id]); }
+["filaForm", "contactForm", "filaRapida"].forEach(function(f){
+  var n = porId(f);
+  if (n) n.addEventListener("focusin", cargarTurnstile);
+});
+
+/* ---- formulario de contacto ---- */
+var form = porId("contactForm"), msg = porId("formMsg"), submitBtn = porId("submitBtn");
 form.addEventListener("submit", function(e){
+  e.preventDefault();
   msg.className = "form-msg";
   if (!form.checkValidity()){
-    e.preventDefault();
     msg.classList.add("err");
-    msg.textContent = (LANG === "en")
-      ? "Please complete the required fields."
-      : "Completa los campos obligatorios.";
+    msg.textContent = t2("Completa los campos obligatorios.", "Please complete the required fields.");
     form.reportValidity();
     return;
   }
-  /* El POST real ocurre en cualquier sitio publicado. Solo se bloquea en los
-     entornos que no pueden enviarlo: el artifact de Claude y el archivo local. */
-  var host = location.hostname;
-  var esVistaPrevia = location.protocol === "file:" || !host ||
-                      host === "localhost" || host === "127.0.0.1" ||
-                      /(^|\.)claude\.ai$/.test(host) ||
-                      /claudeusercontent\.com$/.test(host) ||
-                      /\.usercontent\.goog$/.test(host);
-  if (esVistaPrevia){
-    e.preventDefault();
-    msg.classList.add("ok");
-    msg.textContent = (LANG === "en")
-      ? "This preview cannot send the form. Message us on WhatsApp at +52 662 427 2598 and we will reply within 24 business hours."
-      : "Esta vista previa no puede enviar el formulario. Escríbenos por WhatsApp al 662 427 2598 y respondemos en menos de 24 horas hábiles.";
-  }
+  if (esVistaPrevia()){ msg.classList.add("ok"); msg.textContent = MSG_VISTA(); return; }
+  var v = function(id){ return (porId(id).value || "").trim(); };
+  var datos = junta({
+    nombre: v("f-nombre"), empresa: v("f-empresa"), puesto: v("f-puesto"), telefono: v("f-tel"), correo: v("f-email"),
+    interes: v("f-interes"), mensaje: porId("f-msg").value, idioma: LANG, sitio_web: porId("c-sitio").value,
+    sin_novedades: !!form.querySelector('input[name="Sin_novedades"]:checked')
+  }, origenVisita());
+  submitBtn.disabled = true;
+  msg.textContent = t2("Enviando…", "Sending…");
+  cargarTurnstile();
+  tokenTS("ts-contacto").then(function(tok){
+    datos.turnstile = tok;
+    return postJSON("/api/contacto", datos);
+  }).then(function(r){
+    if (r.ok){
+      msg.className = "form-msg ok";
+      msg.textContent = t2("Recibido. Te respondemos en menos de 24 horas hábiles.", "Received. We will reply within 24 business hours.");
+      form.reset();
+    } else {
+      msg.className = "form-msg err";
+      msg.textContent = r.error === "verificacion"
+        ? t2("No pudimos comprobar que no eres un programa automatizado. Espera unos segundos e inténtalo de nuevo.", "We could not confirm you are not an automated program. Wait a few seconds and try again.")
+        : r.error === "campos" ? t2("Revisa tu nombre, empresa, correo y el tema que te interesa.", "Please check your name, company, email and topic.")
+        : MSG_RED();
+    }
+  }).catch(function(){ msg.className = "form-msg err"; msg.textContent = MSG_RED(); })
+    .then(function(){ submitBtn.disabled = false; resetTS("ts-contacto"); });
 });
+
+/* ---- planes: anual o mensual ---- */
+var secPlanes = porId("planes");
+document.querySelectorAll(".bill").forEach(function(b){
+  b.addEventListener("click", function(){
+    secPlanes.setAttribute("data-billing", b.getAttribute("data-bill"));
+    document.querySelectorAll(".bill").forEach(function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+  });
+});
+
+/* ---- plan sugerido: el porqué en pesos (el Worker decide el plan con sugerirPlan) ---- */
+var PLANES = {
+  verificar: function(){ return { n: t2("Verificar", "Verify"), p: t2(
+    "Revisas proyectos que tu equipo ya traza. En pago anual equivale a " + pesos(6400) + " al mes, o " + pesos(5120) + " con precio fundador, con proyectos ilimitados; una sola revisión normativa como servicio cuesta " + pesos(45000) + ".",
+    "You review projects your team already draws. Paid annually it comes to " + pesos(6400) + " a month, or " + pesos(5120) + " at the founder price, with unlimited projects; a single code review as a service costs " + pesos(45000) + ".") }; },
+  disenar: function(){ return { n: t2("Diseñar", "Design"), p: t2(
+    "Trazas fraccionamientos desde el polígono. En pago anual equivale a " + pesos(12000) + " al mes, o " + pesos(9600) + " con precio fundador, con proyectos y hectáreas ilimitados; un solo análisis de factibilidad como servicio cuesta desde " + pesos(95000) + ".",
+    "You lay out subdivisions from the site boundary. Paid annually it comes to " + pesos(12000) + " a month, or " + pesos(9600) + " at the founder price, with unlimited projects and hectares; a single feasibility study as a service starts at " + pesos(95000) + ".") }; },
+  suite: function(){ return { n: t2("Suite completa", "Full Suite"), p: t2(
+    "Revisas, diseñas y llevas el proyecto hasta el expediente y la venta. La Suite equivale a " + pesos(24000) + " al mes, o " + pesos(19200) + " con precio fundador, con 6 editores y 3 jurisdicciones; Verificar y Diseñar por separado ya suman " + pesos(220800) + " al año, sin expediente ni visor de ventas.",
+    "You review, design and take the project through to the permit file and sales. The Suite comes to " + pesos(24000) + " a month, or " + pesos(19200) + " at the founder price, with 6 editors and 3 jurisdictions; Verify and Design bought separately already add up to " + pesos(220800) + " a year, without the permit file or the sales viewer.") }; },
+  corporativo: function(){ return { n: t2("Corporativo", "Corporate"), p: t2(
+    "Por tu volumen te conviene Corporativo: desde " + pesos(1200000) + " al año, con varias plazas, SSO y gerente de cuenta. Te escribimos para cotizarlo.",
+    "At your volume, Corporate fits best: from " + pesos(1200000) + " a year, with multiple offices, SSO and an account manager. We will write to you with a quote.") }; },
+  servicios: function(){ return { n: t2("Servicios", "Services"), p: t2(
+    "Prefieres que lo operemos nosotros: desde hoy puedes contratar la revisión normativa (" + pesos(45000) + "), la factibilidad (desde " + pesos(95000) + ") o el anteproyecto llave en mano. Si después te suscribes, los servicios te cuestan 15 % menos.",
+    "You would rather we run it: you can order the code review (" + pesos(45000) + "), the feasibility study (from " + pesos(95000) + ") or the turnkey master plan today. If you subscribe later, the services cost you 15% less.") }; }
+};
+
+/* ---- fila: formulario, resultado y lugar ---- */
+var filaForm = porId("filaForm"), filaMsg = porId("filaMsg"), filaRes = porId("filaRes"), filaBtn = porId("filaBtn");
+var FILA = { estado: null, d: {} };   /* estado: null (formulario) | "confirma" | "ya" | "lugar" */
+
+function filaPinta(){
+  if (!filaRes) return;
+  var d = FILA.d || {};
+  if (!FILA.estado){ filaRes.hidden = true; filaForm.hidden = false; return; }
+  filaForm.hidden = true; filaRes.hidden = false;
+  var lugar = porId("filaLugar"), texto = porId("filaResTexto"), plan = porId("filaPlan"), acc = porId("filaAcc");
+  lugar.hidden = true; porId("filaRefBox").hidden = true; acc.innerHTML = ""; plan.innerHTML = "";
+  if (FILA.estado === "confirma"){
+    porId("filaResKicker").textContent = t2("Falta un paso", "One more step");
+    texto.textContent = t2("Te mandamos un correo a " + (d.correo || "tu correo") + ". Confirma desde el enlace para tomar tu lugar: sin confirmar no quedas en la fila. Si no llega en unos minutos, búscalo en spam o en promociones.",
+                           "We sent an email to " + (d.correo || "your inbox") + ". Confirm from the link to take your place: without confirmation you are not on the list. If it does not arrive within a few minutes, check spam or promotions.");
+  } else if (FILA.estado === "ya"){
+    porId("filaResKicker").textContent = t2("Ya estabas en la fila", "You were already on the list");
+    texto.textContent = t2("Ese correo ya tiene su lugar. Te reenviamos a ese correo el enlace para verlo.",
+                           "That email already has its place. We have re-sent the link to see it to that inbox.");
+  } else {
+    porId("filaResKicker").textContent = t2("Estás en la fila", "You're on the list");
+    lugar.hidden = false;
+    lugar.textContent = t2("Lugar ", "Place ") + d.lugar;
+    var partes = [];
+    if (d.reserva) partes.push(t2("Tienes reserva fundador.", "You hold a founder reservation."));
+    if (d.bonos) partes.push(t2("Invitaciones que califican: " + d.bonos + ", y cada una te subió 10 lugares.", "Qualifying invitations: " + d.bonos + ", each one moved you up 10 places."));
+    partes.push(t2("La suscripción abre en marzo de 2027, en orden de la fila; te avisamos por correo en cada ola.",
+                   "The subscription opens in March 2027, in list order; we will email you at every wave."));
+    texto.textContent = partes.join(" ");
+    porId("filaRefBox").hidden = false;
+    porId("filaRefLbl").textContent = t2("Tu enlace para invitar: si quien lo usa califica, los dos suben 10 lugares", "Your invitation link: if whoever uses it qualifies, you both move up 10 places");
+    porId("filaRefUrl").value = d.enlace || "";
+    porId("filaCopiar").textContent = t2("Copiar", "Copy");
+    var wa = porId("filaWa");
+    wa.textContent = t2("Compartir por WhatsApp", "Share on WhatsApp");
+    wa.href = "https://wa.me/?text=" + encodeURIComponent(t2(
+      "Me inscribí en la fila de lanzamiento de Master Planning IA: traza el fraccionamiento y cita la norma de tu municipio. Toma tu lugar: ",
+      "I joined the Master Planning IA launch list: it lays out the subdivision and cites your municipality's code. Take your place: ") + (d.enlace || ""));
+    if (d.calificado){
+      var demo = document.createElement("a");
+      demo.className = "btn btn-primary"; demo.target = "_blank"; demo.rel = "noopener";
+      demo.href = "https://wa.me/" + FACTS.WHATSAPP + "?text=" + encodeURIComponent(t2(
+        "Hola, estoy en la fila de Master Planning IA y quiero agendar la demo con mi predio.",
+        "Hi, I'm on the Master Planning IA list and would like to book the demo with my site."));
+      demo.textContent = t2("Agenda la demo con tu predio", "Book the demo with your site");
+      acc.appendChild(demo);
+    }
+    var ver = document.createElement("a");
+    ver.className = "btn btn-ghost"; ver.href = "#planes"; ver.textContent = t2("Ver los planes", "See the plans");
+    acc.appendChild(ver);
+  }
+  if (d.plan && PLANES[d.plan]){
+    var pl = PLANES[d.plan]();
+    var k = document.createElement("p"); k.className = "launch-line";
+    k.textContent = t2("Tu plan sugerido · precios antes de IVA", "Your suggested plan · prices before VAT");
+    var h = document.createElement("h3"); h.textContent = pl.n;
+    var p = document.createElement("p"); p.textContent = pl.p;
+    plan.appendChild(k); plan.appendChild(h); plan.appendChild(p);
+  }
+  porId("filaOtro").textContent = t2("Inscribir otro correo", "Sign up another email");
+}
+
+function consultaLugar(tok){
+  return fetch(API_FILA + "/api/lugar?t=" + encodeURIComponent(tok)).then(function(r){
+    if (r.status === 404){ store.del("mpia-fila"); return null; }
+    return r.json();
+  }).then(function(d){
+    if (!d || !d.ok) return;
+    FILA.d = d;
+    FILA.estado = d.confirmado ? "lugar" : "confirma";
+    filaPinta();
+  }).catch(function(){});
+}
+
+filaForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  filaMsg.className = "form-msg"; filaMsg.textContent = "";
+  if (!filaForm.checkValidity()){
+    filaMsg.classList.add("err");
+    filaMsg.textContent = t2("Completa tu correo, tu nombre y las preguntas marcadas con *.", "Please fill in your email, your name and the questions marked *.");
+    filaForm.reportValidity();
+    return;
+  }
+  if (esVistaPrevia()){ filaMsg.classList.add("ok"); filaMsg.textContent = MSG_VISTA(); return; }
+  var radio = function(n){ var x = filaForm.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ""; };
+  var v = function(id){ return (porId(id).value || "").trim(); };
+  var datos = junta({
+    correo: v("fila-correo"), nombre: v("fila-nombre"), empresa: v("fila-empresa"), puesto: v("fila-puesto"),
+    rol: radio("rol"), necesita: radio("necesita"), hectareas: radio("hectareas"), municipios: v("fila-municipios"),
+    editores: radio("editores"), opera: radio("opera"), pago: radio("pago"),
+    whatsapp: v("fila-wa"), acepta_whatsapp: porId("fila-acepta-wa").checked, quiere_diagnostico: porId("fila-diag").checked,
+    sin_novedades: porId("fila-sin").checked, como_nos_conocio: v("fila-como"), idioma: LANG, origen: "fila",
+    ref: store.get("mpia-ref") || "", sitio_web: porId("fila-sitio").value
+  }, origenVisita());
+  filaBtn.disabled = true;
+  filaMsg.textContent = t2("Guardando tu lugar…", "Saving your place…");
+  cargarTurnstile();
+  tokenTS("ts-fila").then(function(tok){
+    datos.turnstile = tok;
+    return postJSON("/api/inscribir", datos);
+  }).then(function(r){
+    if (r.ok){
+      FILA.d = { correo: datos.correo, plan: r.plan, calificado: r.calificado };
+      FILA.estado = r.estado === "ya_confirmado" ? "ya" : "confirma";
+      filaMsg.textContent = "";
+      filaPinta();
+      filaRes.focus({ preventScroll: true });
+      filaRes.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+      return;
+    }
+    filaMsg.className = "form-msg err";
+    filaMsg.textContent = r.error === "correo" ? t2("Revisa tu correo: no parece válido.", "Please check your email: it does not look valid.")
+      : r.error === "nombre" ? t2("Escribe tu nombre.", "Please enter your name.")
+      : r.error === "verificacion" ? t2("No pudimos comprobar que no eres un programa automatizado. Espera unos segundos e inténtalo de nuevo.", "We could not confirm you are not an automated program. Wait a few seconds and try again.")
+      : MSG_RED();
+  }).catch(function(){ filaMsg.className = "form-msg err"; filaMsg.textContent = MSG_RED(); })
+    .then(function(){ filaBtn.disabled = false; resetTS("ts-fila"); });
+});
+
+porId("filaCopiar").addEventListener("click", function(){
+  var campo = porId("filaRefUrl"), b = this;
+  var hecho = function(){ b.textContent = t2("Copiado", "Copied"); setTimeout(function(){ b.textContent = t2("Copiar", "Copy"); }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(campo.value).then(hecho, function(){ campo.select(); });
+  else { campo.select(); try { document.execCommand("copy"); hecho(); } catch (err) {} }
+});
+porId("filaOtro").addEventListener("click", function(){
+  store.del("mpia-fila");
+  FILA.estado = null; FILA.d = {};
+  filaForm.reset();
+  filaMsg.className = "form-msg"; filaMsg.textContent = "";
+  filaPinta();
+  porId("fila-correo").focus();
+});
+
+/* ---- correo rápido de la portada: lo lleva al formulario completo ---- */
+porId("filaRapida").addEventListener("submit", function(e){
+  e.preventDefault();
+  var c = porId("fr-correo");
+  if (!c.checkValidity()){ c.reportValidity(); return; }
+  if (FILA.estado){ FILA.estado = null; FILA.d = {}; filaPinta(); }
+  porId("fila-correo").value = c.value.trim();
+  cargarTurnstile();
+  porId("fila").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  setTimeout(function(){ porId("fila-nombre").focus({ preventScroll: true }); }, reduced ? 0 : 600);
+});
+
+/* ---- al llegar: origen (primer toque), referido, enlace de confirmación (?fila=TOKEN) y lugar guardado ---- */
+function filaArranque(){
+  var q;
+  try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  var utm = {}, hay = false;
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function(k){
+    var x = q.get(k);
+    if (x){ utm[k] = x.slice(0, 80); hay = true; }
+  });
+  if (hay && !store.get("mpia-utm")) store.set("mpia-utm", JSON.stringify(utm));
+  var ref = (q.get("ref") || "").toUpperCase();
+  if (/^[A-Z0-9]{6}$/.test(ref)) store.set("mpia-ref", ref);
+  var tok = q.get("fila");
+  if (tok && tok !== "invalido") store.set("mpia-fila", tok);
+  if (q.has("fila") || q.has("ref")){          /* el token no se queda en la barra ni en el historial */
+    q.delete("fila"); q.delete("ref");
+    var s = q.toString();
+    try { history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash); } catch (e) {}
+  }
+  if (tok === "invalido"){
+    filaMsg.className = "form-msg err";
+    filaMsg.textContent = t2("Ese enlace ya no es válido. Inscríbete de nuevo y te mandamos otro.", "That link is no longer valid. Sign up again and we will send you a new one.");
+  }
+  var guardado = store.get("mpia-fila");
+  if (guardado && !esVistaPrevia()) consultaLugar(guardado);
+}
 
 /* ---------------------------------------------------------------------------
    Desplegables: abrir uno cierra los demás módulos, y la apertura se anima.
@@ -2335,6 +3035,7 @@ var savedLang = store.get("mpia-lang");
 var hashLang = (location.hash || "").toLowerCase() === "#en" ? "en" : null;
 setLang(hashLang || savedLang || "es");
 docFromHash();
+filaArranque();
 
 })();
 </script>
